@@ -12,6 +12,7 @@ const MANIFEST = 'commerce-content-mirror.json';
 const SCHEMA = 'commerce.local-first-content-mirror/v1';
 const REPOSITORY = 'github.com/huijoohwee/agentic-commerce-os';
 const OWNER_PROJECTIONS = '.agentic-os/owner-projections.json';
+const COMMERCE_CONTENT_PREFIX = 'content/agentic-commerce-os/';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const gitBlobHash = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -104,9 +105,22 @@ export function ownerProjectionsForMirror(mirrorRoot, policy) {
     const bytes = regularFile(path.join(root, file.path));
     const candidate = byBlob.get(gitBlobHash(bytes))?.sort((a, b) =>
       `${a.owner}/${a.source}`.localeCompare(`${b.owner}/${b.source}`))[0];
-    if (candidate) projections[`content/agentic-commerce-os/${file.path}`] = candidate;
+    if (candidate) projections[`${COMMERCE_CONTENT_PREFIX}${file.path}`] = candidate;
   }
   return Object.fromEntries(Object.entries(projections).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+export function replaceCommerceOwnerProjections(previous, commerceProjections) {
+  if (!previous || typeof previous !== 'object' || Array.isArray(previous)) {
+    throw Error('Owner projection manifest must be an object');
+  }
+  const retained = Object.entries(previous).filter(([name]) => !name.startsWith(COMMERCE_CONTENT_PREFIX));
+  return Object.fromEntries([...retained, ...Object.entries(commerceProjections)]
+    .sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function readOwnerProjectionBytes(filename) {
+  return fs.lstatSync(filename, { throwIfNoEntry: false }) ? regularFile(filename) : null;
 }
 
 function readOwnerReusePolicy(sourceRoot) {
@@ -151,8 +165,7 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
     }
     const generatedManifest = verifyCommerceMirror(generated);
     const ownerPolicy = readOwnerReusePolicy(source);
-    const projections = ownerProjectionsForMirror(generated, ownerPolicy);
-    const projectionBytes = Buffer.from(JSON.stringify(projections, null, 2) + '\n');
+    const commerceProjections = ownerProjectionsForMirror(generated, ownerPolicy);
     const parent = path.dirname(target);
     if (fs.lstatSync(parent).isSymbolicLink()) throw Error('Publisher content parent may not be a symlink');
     const projectionPath = path.join(ROOT, OWNER_PROJECTIONS);
@@ -164,7 +177,9 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
         || current.dev !== projectionParentState.identity.dev || current.ino !== projectionParentState.identity.ino)
         throw Error('Owner projection directory changed during publication');
     };
-    if (fs.existsSync(projectionPath)) regularFile(projectionPath);
+    const previousBytes = readOwnerProjectionBytes(projectionPath);
+    const projections = replaceCommerceOwnerProjections(previousBytes === null ? {} : JSON.parse(previousBytes), commerceProjections);
+    const projectionBytes = Buffer.from(JSON.stringify(projections, null, 2) + '\n');
     const stage = fs.mkdtempSync(path.join(parent, '.commerce-content-stage-'));
     const backup = path.join(parent, `.agentic-commerce-os-backup-${process.pid}`);
     const projectionStage = path.join(projectionParent, `.owner-projections-stage-${process.pid}`);
@@ -178,6 +193,9 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
         throw Error('Publisher recovery path already exists');
       assertProjectionParent();
       fs.writeFileSync(projectionStage, projectionBytes, { flag: 'wx', mode: 0o644 });
+      const currentBytes = readOwnerProjectionBytes(projectionPath);
+      if (previousBytes === null ? currentBytes !== null : !currentBytes?.equals(previousBytes))
+        throw Error('Owner projection manifest changed during publication');
       if (fs.existsSync(target)) fs.renameSync(target, backup);
       assertProjectionParent();
       if (fs.existsSync(projectionPath)) fs.renameSync(projectionPath, projectionBackup);
@@ -204,7 +222,7 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
       fs.rmSync(stage, { recursive: true, force: true });
       fs.rmSync(projectionStage, { force: true });
     }
-    return { ...generatedManifest, ownerProjections: Object.keys(projections).length,
+    return { ...generatedManifest, ownerProjections: Object.keys(commerceProjections).length,
       ownerProjectionDigest: hash(projectionBytes) };
   } catch (error) {
     if (projectionParentState?.created && !projectionPublished) {

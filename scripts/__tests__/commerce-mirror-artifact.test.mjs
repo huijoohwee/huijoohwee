@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { ensureOwnerProjectionDirectory, ownerProjectionsForMirror, verifyCommerceMirror } from '../commerce-mirror-artifact.mjs';
+import { ensureOwnerProjectionDirectory, ownerProjectionsForMirror, replaceCommerceOwnerProjections, verifyCommerceMirror } from '../commerce-mirror-artifact.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
@@ -70,6 +70,21 @@ test('mirror owner projections enroll only exact current owner blobs with their 
       owner: 'agentic-base', source: 'packages/views-react/src/browser/base-profile.css', pin: 'c'.repeat(40),
     },
   });
+});
+
+test('refreshing Commerce retains peer owner projections and removes stale Commerce entries', () => {
+  const peer = { owner: 'agentic-design-system', source: 'site/vendor/typography.css', pin: 'a'.repeat(40) };
+  const previous = {
+    'content/MiaoXYZ/typography.css': peer,
+    'content/agentic-commerce-os/old.css': { ...peer, pin: 'b'.repeat(40) },
+  };
+  const commerce = { 'content/agentic-commerce-os/current.css': { ...peer, pin: 'c'.repeat(40) } };
+
+  assert.deepEqual(replaceCommerceOwnerProjections(previous, commerce), {
+    ...commerce,
+    'content/MiaoXYZ/typography.css': peer,
+  });
+  assert.throws(() => replaceCommerceOwnerProjections([], commerce), /must be an object/u);
 });
 
 test('mirror publisher is isolated from Cloudflare deployment and names only the Commerce asset path', () => {
