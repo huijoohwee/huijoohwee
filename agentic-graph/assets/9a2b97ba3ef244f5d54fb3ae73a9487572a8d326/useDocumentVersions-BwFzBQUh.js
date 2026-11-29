@@ -1,0 +1,1 @@
+import{R as s}from"./react-BhUDf-ol.js";import{ax as o,ay as r,az as a}from"./settings-mcp-core-CtbQzqWM.js";const t=()=>{const e=r();return{revision:Date.now(),entries:e,countsByPath:a()}};function i(){const[e,n]=s.useState(()=>t());return s.useEffect(()=>o(()=>n(t())),[]),e}export{i as u};

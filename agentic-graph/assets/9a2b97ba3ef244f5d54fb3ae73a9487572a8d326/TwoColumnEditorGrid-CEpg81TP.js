@@ -1,0 +1,1 @@
+import{j as i}from"./react-BhUDf-ol.js";const n="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-2";function a({children:o,className:r}){const t=[n,r||""].filter(Boolean).join(" ");return i.jsx("section",{className:t,children:o})}export{a as T};
