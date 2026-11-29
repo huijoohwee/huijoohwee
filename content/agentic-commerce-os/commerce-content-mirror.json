@@ -1,8 +1,8 @@
 {
   "schema": "commerce.local-first-content-mirror/v1",
   "repository": "github.com/huijoohwee/agentic-commerce-os",
-  "sourceRevision": "3843251915cfad8e42f49484377559ddc22a1ba7",
-  "sourceTree": "f71b4bd5dbecc8ac890d080b80a5fee7aa411a97",
+  "sourceRevision": "2b7a94a0cc227e8c4cc9746461c0fd05eaa58e49",
+  "sourceTree": "010cab94094097bdb765a13470ec1000a5cde2cd",
   "files": [
     {
       "path": "_headers",
@@ -456,5 +456,5 @@
     }
   ],
   "totalBytes": 2328874,
-  "manifestDigest": "ee131acc577e58ca41ad99e1d5bd9bbcd4d4c1b05fed835b8cb83d26d33a4fc9"
+  "manifestDigest": "226afa1f525dd853afe6ca43e3e7a55e8336a4091fd60133407d4f9027225fe7"
 }
