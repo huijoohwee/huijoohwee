@@ -1,8 +1,8 @@
 {
   "schema": "commerce.local-first-content-mirror/v1",
   "repository": "github.com/huijoohwee/agentic-commerce-os",
-  "sourceRevision": "2b7a94a0cc227e8c4cc9746461c0fd05eaa58e49",
-  "sourceTree": "010cab94094097bdb765a13470ec1000a5cde2cd",
+  "sourceRevision": "75004e805236b3e0acee3eb6b2f319ea9431828b",
+  "sourceTree": "265aacf796fa20efe8d5fb1043bb443f04197a52",
   "files": [
     {
       "path": "_headers",
@@ -426,8 +426,8 @@
     },
     {
       "path": "workspace-shell.css",
-      "bytes": 16238,
-      "sha256": "2feec71830483a338c2a4f4ba018bd08abd9560f64d5d533f6a53d2dd3ac8513"
+      "bytes": 17268,
+      "sha256": "d808b2ea9c92b208c0ddf72a78bf90ba635ecebfb4a7a91d2c915d4dc2bfc847"
     },
     {
       "path": "workspace-singleton.js",
@@ -455,6 +455,6 @@
       "sha256": "cf3aa01a9c3931a37d3e13f6a7e38924dbbe3a43e715367b9af8de31378dabe9"
     }
   ],
-  "totalBytes": 2328874,
-  "manifestDigest": "226afa1f525dd853afe6ca43e3e7a55e8336a4091fd60133407d4f9027225fe7"
+  "totalBytes": 2329904,
+  "manifestDigest": "55673927002e8e2ad90fc5179568207d2c60e803738d90b1d669e4e46dc8ccf5"
 }
