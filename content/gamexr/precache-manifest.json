@@ -2,7 +2,7 @@
   "schema": "gamexr-precache/v1",
   "basePath": "/gamexr/",
   "serviceWorkerRegistrationEnabled": true,
-  "buildDigest": "a2e234281b3cacccd1c9c75135096b8b84b129eb67ee4b77f2bcf51b18b721cd",
+  "buildDigest": "a8e1511aeb7247593fb415c6d8935ea261fcc535166e6b4f81477b9cefdb4d1a",
   "entries": [
     {
       "path": ".well-known/runtime-readiness.json",
@@ -23,10 +23,16 @@
       "kind": "dynamic-script"
     },
     {
-      "path": "assets/DronePanel-BVyMY_SI.js",
-      "bytes": 24658,
-      "sha256": "ab21ec69cf4b13363bde51ac5a0804ce45be229b2b4fc930e32785e0077f99d0",
-      "kind": "dynamic-script"
+      "path": "assets/directory-BmW9mi4L.css",
+      "bytes": 1210,
+      "sha256": "c8a11a275f7f06c52a1e7b8cdd31a4d3cdea2c63976100db97214e09a087e44a",
+      "kind": "style"
+    },
+    {
+      "path": "assets/directory-DugLC19J.js",
+      "bytes": 1870,
+      "sha256": "f91d01fb47af0df451e5fb3036cfeec730edaf07c5dac8ff48f6f997386b62f5",
+      "kind": "script"
     },
     {
       "path": "assets/DronePanel-CbqjGQyz.css",
@@ -35,22 +41,22 @@
       "kind": "style"
     },
     {
+      "path": "assets/DronePanel-CeHzngUm.js",
+      "bytes": 24669,
+      "sha256": "08ffa17b5f203409180b7b27f4ef18eaf5804de31f98e5e36cfc64a3a9a373fb",
+      "kind": "dynamic-script"
+    },
+    {
       "path": "assets/GLTFLoader-DgvSWouF.js",
       "bytes": 44297,
       "sha256": "53102f080cd263d4fe2222069869f9794bc2c1e7a4ba33e6419d32e1e944f19c",
       "kind": "dynamic-script"
     },
     {
-      "path": "assets/index-CEZKYpfx.js",
-      "bytes": 224286,
-      "sha256": "f29f8099715ba1753523f90fd76a09eaa601d5f1f8e1c059b568cec04ff6a9c0",
+      "path": "assets/offline-shell-D1k9oRkj.js",
+      "bytes": 1406,
+      "sha256": "50ff35e39419c9b08f62f5d021edea1b31837e2edf2bb4ffedb09c4f6bb0b632",
       "kind": "script"
-    },
-    {
-      "path": "assets/index-DbUBMIck.css",
-      "bytes": 15084,
-      "sha256": "d66506916e64d118d7759649e4d5508ca7bc994e34a221dbc1dfbb1d29963f7f",
-      "kind": "style"
     },
     {
       "path": "assets/PhoneGateway-DuN5tIV3.js",
@@ -62,6 +68,18 @@
       "path": "assets/PhoneGateway-rxppVjrI.css",
       "bytes": 967,
       "sha256": "49042ae80dc5146b1125fb9b452275dbf08f60ccc96b32fee3db5c318e73bd80",
+      "kind": "style"
+    },
+    {
+      "path": "assets/spatialFlightLab-BWTj9NFk.js",
+      "bytes": 225218,
+      "sha256": "18c136c24917294367489c88aa69ad001b1b5dc33ee359d74727de6c88983db1",
+      "kind": "script"
+    },
+    {
+      "path": "assets/spatialFlightLab-DbUBMIck.css",
+      "bytes": 15084,
+      "sha256": "d66506916e64d118d7759649e4d5508ca7bc994e34a221dbc1dfbb1d29963f7f",
       "kind": "style"
     },
     {
@@ -131,6 +149,12 @@
       "kind": "document"
     },
     {
+      "path": "games/spatial-flight-lab/index.html",
+      "bytes": 1574,
+      "sha256": "7e4994b652d443648064428b73d74b7a5d00c8fe29ab791fd9b56506619c7df5",
+      "kind": "document"
+    },
+    {
       "path": "icons/gamexr.svg",
       "bytes": 886,
       "sha256": "23eeceaad838265f9098dd471c767ef1b7f4ff7761c5c6d32079bd1649f3a632",
@@ -138,26 +162,26 @@
     },
     {
       "path": "index.html",
-      "bytes": 1446,
-      "sha256": "f239369701023342cc4fdee48e9a1ba7acffafb7d75efbc0324a47ee00217165",
+      "bytes": 1142,
+      "sha256": "26f62540f65c5088e31c6e61deca3c07261831a0e84c73ea456c142c5ce02d49",
       "kind": "document"
     },
     {
       "path": "llms.txt",
-      "bytes": 1347,
-      "sha256": "73d123371c97fce814636a7c3a534fda25d577ae7bfc1502b553ab30594a1aac",
+      "bytes": 1464,
+      "sha256": "465308ccc4af653ba6134bc17ada3a0af75a1d3805ef4244717df5fb4f385303",
       "kind": "agent-discovery"
     },
     {
       "path": "manifest.webmanifest",
-      "bytes": 433,
-      "sha256": "dfe3799064544f7b0421c85860efc640b57c1bf4ef83946f0358c3a3cc473e12",
+      "bytes": 447,
+      "sha256": "9cefae40f6dae6cbfa50120a9c1c8b373d5d752b42be106d3319c4fde4f3715f",
       "kind": "manifest"
     },
     {
       "path": "schemas/apple-spatial-input.schema.json",
-      "bytes": 1048,
-      "sha256": "d2699d598bac7846ed6483b4ab30b6ec1539efb8bafe6e5966ce94052363eb94",
+      "bytes": 1049,
+      "sha256": "e6aae91a7245ee4959ebc0e55536ecf5d72988f45299e6a38b9f7513d5c05cbf",
       "kind": "contract"
     },
     {

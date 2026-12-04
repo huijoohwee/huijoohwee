@@ -1,1 +1,0 @@
-import{u as t,em as a}from"./settings-mcp-core-CtbQzqWM.js";import{e as o}from"./utils-2FupB5g_.js";function r(){const e=t.getState();e.setFloatingPanelView("media"),e.setFloatingPanelOpen(!0),o({tab:"media",open:!0}),a("xr-3d")}export{r as o};

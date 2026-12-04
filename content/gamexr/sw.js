@@ -2,7 +2,7 @@ const CACHE_PREFIX = 'gamexr-shell-'
 const PRECACHE_MANIFEST_PATH = './precache-manifest.json'
 const CACHE_READY_MARKER_PATH = './.gamexr-cache-ready'
 const CACHE_ACTIVE_MARKER_PATH = './.gamexr-cache-active'
-const PRECACHE_BUILD_DIGEST = 'a2e234281b3cacccd1c9c75135096b8b84b129eb67ee4b77f2bcf51b18b721cd'
+const PRECACHE_BUILD_DIGEST = 'a8e1511aeb7247593fb415c6d8935ea261fcc535166e6b4f81477b9cefdb4d1a'
 
 let precacheManifestPromise
 let activeCacheNamePromise
@@ -325,16 +325,31 @@ self.addEventListener('activate', (event) => {
   })())
 })
 
+function declaredNavigationRequest(request) {
+  const url = new URL(request.url)
+  if (url.pathname.endsWith('/')) url.pathname += 'index.html'
+  url.search = ''
+  url.hash = ''
+  return new Request(url.href, { cache: 'reload' })
+}
+
 async function networkFirstNavigation(request) {
   const { cacheName, manifest } = await activeCacheRecord()
   const cache = await caches.open(cacheName)
-  const fallback = scopedRequest('./index.html')
+  const candidates = [declaredNavigationRequest(request), scopedRequest('./index.html')]
+  const cachedDocument = async () => {
+    for (const candidate of candidates) {
+      const cached = await matchDeclaredCachedResponse(cache, manifest, candidate)
+      if (cached) return cached
+    }
+    return undefined
+  }
   try {
     const response = await fetch(request)
     if (response.ok) return response
-    return await matchDeclaredCachedResponse(cache, manifest, fallback) ?? response
+    return await cachedDocument() ?? response
   } catch (error) {
-    const cached = await matchDeclaredCachedResponse(cache, manifest, fallback)
+    const cached = await cachedDocument()
     if (cached) return cached
     throw error
   }
@@ -353,8 +368,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
   const scopePath = new URL(self.registration.scope).pathname
+  const flightPath = `${scopePath}games/spatial-flight-lab`
+  const isFlightNavigation = request.mode === 'navigate'
+    && (url.pathname === flightPath || url.pathname.startsWith(`${flightPath}/`))
   if (
     request.mode === 'navigate'
+    && !isFlightNavigation
     && (
       url.pathname.startsWith(`${scopePath}games/`)
       || url.pathname.startsWith(`${scopePath}huhou/`)
