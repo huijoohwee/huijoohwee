@@ -147,11 +147,11 @@
   "content/agentic-graph/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "054c6eeced28a145ff262f05e47af97c0657855d"
+    "pin": "efb6c8e3b19898ccfe48b060a9ecc99c24a4000e"
   },
   "content/MiaoXYZ/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "054c6eeced28a145ff262f05e47af97c0657855d"
+    "pin": "efb6c8e3b19898ccfe48b060a9ecc99c24a4000e"
   }
 }
