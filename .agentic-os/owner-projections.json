@@ -42,7 +42,7 @@
   "content/agentic-commerce-os/formula.mjs": {
     "owner": "agentic-sheets",
     "source": "sheets/formula.mjs",
-    "pin": "f67a5a14d67473fbfe627205b40f74775acfd7f6"
+    "pin": "5f11045ca27fd689619e65db22f5bc38b74ea38c"
   },
   "content/agentic-commerce-os/hover-text.js": {
     "owner": "agentic-design-system",
@@ -107,7 +107,7 @@
   "content/agentic-commerce-os/schema.mjs": {
     "owner": "agentic-sheets",
     "source": "sheets/schema.mjs",
-    "pin": "f67a5a14d67473fbfe627205b40f74775acfd7f6"
+    "pin": "5f11045ca27fd689619e65db22f5bc38b74ea38c"
   },
   "content/agentic-commerce-os/shared-ui-profile.css": {
     "owner": "agentic-design-system",
@@ -157,6 +157,6 @@
   "content/agentic-commerce-os/formula-v1.mjs": {
     "owner": "agentic-sheets",
     "source": "sheets/formula-v1.mjs",
-    "pin": "f67a5a14d67473fbfe627205b40f74775acfd7f6"
+    "pin": "5f11045ca27fd689619e65db22f5bc38b74ea38c"
   }
 }
