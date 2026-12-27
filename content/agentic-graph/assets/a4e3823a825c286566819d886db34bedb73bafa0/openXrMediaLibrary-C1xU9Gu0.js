@@ -1,0 +1,1 @@
+import{u as t,em as a}from"./settings-mcp-core-Devzk_3G.js";import{e as o}from"./utils-CExB-AUu.js";function r(){const e=t.getState();e.setFloatingPanelView("media"),e.setFloatingPanelOpen(!0),o({tab:"media",open:!0}),a("xr-3d")}export{r as o};

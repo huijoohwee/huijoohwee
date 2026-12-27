@@ -18,12 +18,15 @@
         "x-payment-info": {
           "intent": "charge",
           "method": "x402",
-          "amount": "$0.001",
-          "currency": "usdc"
+          "amount": "configured",
+          "currency": "configured"
         },
         "responses": {
           "402": {
             "description": "Payment Required"
+          },
+          "503": {
+            "description": "x402 unconfigured"
           }
         }
       }
