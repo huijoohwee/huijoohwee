@@ -6,7 +6,7 @@ Use this skill when: Expose agentic-graph-owned local Source Files, Agentic Canv
 
 - Vdeoxpln id: `agentic-graph-mcp-local`
 - Contract version: `agentic-graph-vdeoxpln/v0.1`
-- Semantic key: `kgvx_9efb0523`
+- Semantic key: `kgvx_c4b09021`
 - Scope: `local-stdio`
 - Mutation boundary: `local-confirmed`
 
@@ -103,6 +103,7 @@ Local MCP tools:
 - agentic-graph.application.catalog
 - agentic-graph.application.execute
 - agentic-graph.application.plan
+- agentic-graph.author_diagram
 - agentic-graph.browser_api.run
 - agentic-graph.control_local_widget
 - agentic-graph.ecs.decision_persist
@@ -133,6 +134,7 @@ Local MCP tools:
 - agentic-graph.memory.materialize_user_model
 - agentic-graph.memory.search
 - agentic-graph.memory.write
+- agentic-graph.openapi.import_draft
 - agentic-graph.os.status
 - agentic-graph.payment.event.settle
 - agentic-graph.payment.intent.create

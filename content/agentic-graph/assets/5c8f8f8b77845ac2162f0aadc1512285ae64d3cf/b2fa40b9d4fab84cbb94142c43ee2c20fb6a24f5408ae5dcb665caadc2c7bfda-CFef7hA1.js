@@ -1,1 +1,0 @@
-const e="/software.forensics @application @working-directory @agent @runtime-proof #reverse-engineering #vcc operation=inspect";export{e as default};

@@ -4,6 +4,12 @@ import { createR2FreeQuotaVerifier, R2_FREE_QUOTA_MAX_STREAM_BYTES } from './r2-
 const BUCKET_METHODS = new Set([
   'get', 'put', 'head', 'delete', 'list', 'createMultipartUpload', 'resumeMultipartUpload',
 ])
+// R2 free tier, named as in the agentic-gateway deployment receipt. https://developers.cloudflare.com/r2/pricing/#free-tier
+const R2_FREE_LIMITS = Object.entries({
+  'r2-standard-peak-bytes/31-days': 10_000_000_000,
+  'r2-class-a-operations/31-days': 1_000_000,
+  'r2-class-b-operations/31-days': 10_000_000,
+})
 const MULTIPART_METHODS = new Set(['uploadPart', 'complete', 'abort'])
 const gateStates = new WeakMap()
 
@@ -95,7 +101,7 @@ async function verifyR2Call({ method, args, baseResource, verifier, resourceReso
     throw new Error('Cloudflare R2 is blocked: the deployed bucket name is not bound to an exact source configuration.')
   }
   if (!verifier) {
-    throw new Error('Cloudflare R2 is blocked: no trusted zero-cost verifier or shared Free quota ledger is configured.')
+    throw new Error('Cloudflare R2 is blocked: no trusted zero-cost verifier for account-wide provider evidence is configured.')
   }
   if (!BUCKET_METHODS.has(method) && !MULTIPART_METHODS.has(method)) {
     throw new Error(`Cloudflare R2 operation ${method} has no cost classification and is blocked.`)
@@ -119,8 +125,12 @@ async function verifyR2Call({ method, args, baseResource, verifier, resourceReso
   const hardCap = proof.mode === 'provider-hard-cap' && proof.providerHardCapUsd === 0
   const freeQuota = proof.mode === 'free-fail-closed' && proof.billingPlan === 'free'
     && proof.quotaExhaustion === 'deny'
-  if (!hardCap && !freeQuota) {
-    throw new Error('Cloudflare R2 is blocked: evidence must prove a USD 0 cap or a reserved Free quota allocation.')
+  // R2 bills past its free tier. The agentic-os contract has already held each listed meter to half its stated limit,
+  // so check that the real limits were stated, and that a local ledger (a verifier object) also bounds this caller.
+  const freeAllowance = proof.mode === 'free-allowance' && typeof verifier !== 'function'
+    && R2_FREE_LIMITS.every(([unit, limit]) => proof.freeAllowances.some(meter => meter.unit === unit && meter.limit <= limit))
+  if (!hardCap && !freeQuota && !freeAllowance) {
+    throw new Error('Cloudflare R2 is blocked: evidence must prove a USD 0 cap, a reserved Free quota allocation, or free-tier headroom with a local quota ledger.')
   }
   return proof
 }
@@ -184,9 +194,11 @@ export function createZeroCostR2Binding(bucket, {
     throw new TypeError('An exact Cloudflare R2 binding and resource name are required.')
   }
   const resourceResolved = !resourceName.trim().startsWith('unresolved:')
-  const usesQuotaLedger = quotaLedger || (!verifyProviderCostEvidence && Boolean(database))
-  const verifier = verifyProviderCostEvidence ?? (database
-    ? createR2FreeQuotaVerifier(database, { limits: quotaLimits, maxStreamBytes }) : undefined)
+  const combine = Boolean(database) && typeof verifyProviderCostEvidence === 'function'
+  const usesQuotaLedger = quotaLedger || combine
+  const verifier = combine
+    ? createR2FreeQuotaVerifier(database, { verifyProviderCostEvidence, limits: quotaLimits, maxStreamBytes })
+    : verifyProviderCostEvidence
   return wrapOperations(bucket, {
     baseResource: `cloudflare-r2:${resourceName.trim()} [binding:${bindingName.trim()}]`,
     verifier,
@@ -199,8 +211,10 @@ export function withZeroCostR2Bindings(env, bindingResources) {
   if (!env || typeof env !== 'object') return env
   const providerVerifier = Reflect.get(env, 'verifyProviderCostEvidence', env)
   const database = Reflect.get(env, 'DB', env)
-  const quotaLedger = !providerVerifier && Boolean(database)
-  const verifier = providerVerifier ?? (quotaLedger ? createR2FreeQuotaVerifier(database) : undefined)
+  const quotaLedger = typeof providerVerifier === 'function' && Boolean(database)
+  const verifier = quotaLedger
+    ? createR2FreeQuotaVerifier(database, { verifyProviderCostEvidence: providerVerifier })
+    : providerVerifier
   const guarded = new Map()
   for (const [bindingName, resourceName] of Object.entries(bindingResources)) {
     const bucket = Reflect.get(env, bindingName, env)

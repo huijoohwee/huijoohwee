@@ -75,6 +75,12 @@
 /content/agentic-base /agentic-base/ 301
 /content/agentic-base/ /agentic-base/ 301
 /content/agentic-base/* /agentic-base/:splat 301
+/agentic-gateway /agentic-gateway/ 301
+/agentic-gateway/ /content/agentic-gateway/index.html 200
+/agentic-gateway/* /content/agentic-gateway/:splat 200
+/content/agentic-gateway /agentic-gateway/ 301
+/content/agentic-gateway/ /agentic-gateway/ 301
+/content/agentic-gateway/* /agentic-gateway/:splat 301
 # END agentic-graph generated namespace routes
 # BEGIN agentic-graph generated top-level file routes
 /xr-v2/* /content/agentic-graph/xr-v2/:splat 200
@@ -92,7 +98,7 @@
 /agentic-graph/agentic-graph-service-worker-revision.js /content/agentic-graph/agentic-graph-service-worker-revision.js 200
 /agentic-graph/apple-touch-icon.png /content/agentic-graph/apple-touch-icon.png 200
 /agentic-graph/favicon.svg /content/agentic-graph/favicon.svg 200
-/agentic-graph/learning-offline-manifest-5c8f8f8b77845ac2162f0aadc1512285ae64d3cf.json /content/agentic-graph/learning-offline-manifest-5c8f8f8b77845ac2162f0aadc1512285ae64d3cf.json 200
+/agentic-graph/learning-offline-manifest-a4e3823a825c286566819d886db34bedb73bafa0.json /content/agentic-graph/learning-offline-manifest-a4e3823a825c286566819d886db34bedb73bafa0.json 200
 /agentic-graph/llms.txt /content/agentic-graph/llms.txt 200
 /agentic-graph/manifest.webmanifest /content/agentic-graph/manifest.webmanifest 200
 /agentic-graph/nezha-panorama.png /content/agentic-graph/nezha-panorama.png 200

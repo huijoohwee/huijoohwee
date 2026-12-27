@@ -1,0 +1,1 @@
+import{j as e}from"./react-CYoR6PGz.js";import"./design-system-panel-Ds_PnhiH.js";import"./TreeControls-C34eXJBM.js";import{K as i}from"./panelFormControls-BmIOnqO0.js";import"./settings-mcp-core-Devzk_3G.js";function c({children:o,className:t,...r}){return e.jsx("section",{...r,className:[i,t||""].filter(Boolean).join(" "),children:o})}export{c as K};

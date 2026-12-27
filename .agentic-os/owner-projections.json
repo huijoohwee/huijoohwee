@@ -39,6 +39,11 @@
     "source": "site/floating-panel.js",
     "pin": "635022f7545b0e21ba409dce457a8bab629a800b"
   },
+  "content/agentic-commerce-os/formula-v1.mjs": {
+    "owner": "agentic-sheets",
+    "source": "sheets/formula-v1.mjs",
+    "pin": "240af20c6bd2f73af022062ded93e33257bd038c"
+  },
   "content/agentic-commerce-os/formula.mjs": {
     "owner": "agentic-sheets",
     "source": "sheets/formula.mjs",
@@ -152,11 +157,6 @@
   "content/MiaoXYZ/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "635022f7545b0e21ba409dce457a8bab629a800b"
-  },
-  "content/agentic-commerce-os/formula-v1.mjs": {
-    "owner": "agentic-sheets",
-    "source": "sheets/formula-v1.mjs",
-    "pin": "240af20c6bd2f73af022062ded93e33257bd038c"
+    "pin": "d55d78fc71c9d7e918b6fd3836f312eee683c761"
   }
 }
