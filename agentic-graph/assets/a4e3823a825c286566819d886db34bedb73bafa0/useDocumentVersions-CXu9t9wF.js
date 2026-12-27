@@ -1,1 +1,0 @@
-import{R as s}from"./react-CYoR6PGz.js";import{at as o,au as r,av as a}from"./settings-mcp-core-Devzk_3G.js";const t=()=>{const e=r();return{revision:Date.now(),entries:e,countsByPath:a()}};function i(){const[e,n]=s.useState(()=>t());return s.useEffect(()=>o(()=>n(t())),[]),e}export{i as u};

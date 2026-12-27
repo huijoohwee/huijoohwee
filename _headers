@@ -254,6 +254,7 @@
 /content/agentic-gateway/sw.js
   Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
   X-Content-Type-Options: nosniff
+  Service-Worker-Allowed: /agentic-gateway/
 /agentic-gateway/
   Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
   X-Content-Type-Options: nosniff
@@ -266,6 +267,7 @@
 /agentic-gateway/sw.js
   Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
   X-Content-Type-Options: nosniff
+  Service-Worker-Allowed: /agentic-gateway/
 /content/agentic-gateway/*
   Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
@@ -274,10 +276,10 @@
   Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
   Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self'
-/content/agentic-gateway/sw.js
-  Service-Worker-Allowed: /agentic-gateway/
-/agentic-gateway/sw.js
-  Service-Worker-Allowed: /agentic-gateway/
+/content/agentic-gateway/LICENSE
+  Content-Type: text/plain; charset=utf-8
+/agentic-gateway/LICENSE
+  Content-Type: text/plain; charset=utf-8
 /content/agentic-graph/agentic-graph-chat-stream-sw.js
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 /agentic-graph/agentic-graph-chat-stream-sw.js

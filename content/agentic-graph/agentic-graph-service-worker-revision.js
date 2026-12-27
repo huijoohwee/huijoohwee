@@ -1,5 +1,5 @@
 ;(() => {
-  const sourceRevision = "a4e3823a825c286566819d886db34bedb73bafa0"
+  const sourceRevision = "e0a1f2f44810b10c32b2cddafcb3155ca52e17bb"
   ;(function installLearningOfflineOwner(owner, sourceRevision) {
   const scope = new URL(owner.registration.scope), prefix = 'kg-python-learning-v1-' + encodeURIComponent(scope.pathname) + '-', meta = prefix + 'state';
   const pointerUrl = new URL('__learning_state__', scope).href, manifestKey = new URL('__learning_manifest__', scope).href;

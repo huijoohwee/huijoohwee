@@ -1,1 +1,0 @@
-import{ay as a}from"./settings-mcp-core-Devzk_3G.js";const t={table:a.tableViewLabel,multiDimTable:a.titleDefault,kanban:a.kanbanViewLabel,calendar:"Calendar View"};a.geospatialViewLabel;function i(e){return t[e]}export{i as g};
