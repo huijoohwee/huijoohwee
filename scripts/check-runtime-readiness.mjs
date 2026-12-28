@@ -117,7 +117,7 @@ if (projection && appHtmlPath && fs.existsSync(appHtmlPath)) {
 }
 
 if (marker && projection) {
-  const assetsRoot = path.resolve(root, projection.publicRoot, 'assets')
+  const assetsRoot = path.resolve(root, projection.contentRoot, 'assets')
   const namespaces = fs.existsSync(assetsRoot)
     ? fs.readdirSync(assetsRoot, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
     : []
