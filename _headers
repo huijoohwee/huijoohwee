@@ -154,12 +154,21 @@
 /agentic-graph/*
 
 # BEGIN agentic-graph generated agent-ready headers
-/.well-known/acp.json
+/.well-known/*
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600
-/.well-known/ucp
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
+/.well-known/api-catalog
+  ! Content-Type
+  Content-Type: application/linkset+json; charset=utf-8
+/.well-known/openapi.json
+  ! Content-Type
+  Content-Type: application/vnd.oai.openapi+json; charset=utf-8
+/.well-known/mcp/apps/agentic-graph-agent-ready.html
+  ! Content-Type
+  Content-Type: text/html;profile=mcp-app; charset=utf-8
+/.well-known/agent-skills/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
 /openapi.json
   Content-Type: application/vnd.oai.openapi+json; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -175,46 +184,12 @@
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
-/.well-known/api-catalog
-  Content-Type: application/linkset+json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/openapi.json
-  Content-Type: application/vnd.oai.openapi+json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/agent-card.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/oauth-protected-resource
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/oauth-authorization-server
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/openid-configuration
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/mcp/server-card.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/mcp.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/agent-skills/index.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/mcp/apps/agentic-graph-agent-ready.html
-  Content-Type: text/html;profile=mcp-app; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/http-message-signatures-directory
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=3600
-/.well-known/agent-skills/*.md
-  Content-Type: text/markdown; charset=utf-8
-  Cache-Control: public, max-age=3600
 # END agentic-graph generated agent-ready headers
 
 # BEGIN agentic-graph generated app-shell cache headers
 /.well-known/runtime-readiness.json
+  ! Content-Type
+  ! Cache-Control
   Content-Type: application/json; charset=utf-8
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 /content/agentic-graph/.well-known/runtime-readiness.json
@@ -270,6 +245,41 @@
 /content/agentic-base/sw.js
   Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
   X-Content-Type-Options: nosniff
+/content/agentic-gateway/index.html
+  Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+/content/agentic-gateway/manifest.webmanifest
+  Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+/content/agentic-gateway/sw.js
+  Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+  Service-Worker-Allowed: /agentic-gateway/
+/agentic-gateway/
+  Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+/agentic-gateway/index.html
+  Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+/agentic-gateway/manifest.webmanifest
+  Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+/agentic-gateway/sw.js
+  Cache-Control: no-store, no-cache, no-transform, must-revalidate, max-age=0
+  X-Content-Type-Options: nosniff
+  Service-Worker-Allowed: /agentic-gateway/
+/content/agentic-gateway/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self'
+/agentic-gateway/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self'
+/content/agentic-gateway/LICENSE
+  Content-Type: text/plain; charset=utf-8
+/agentic-gateway/LICENSE
+  Content-Type: text/plain; charset=utf-8
 /content/agentic-graph/agentic-graph-chat-stream-sw.js
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 /agentic-graph/agentic-graph-chat-stream-sw.js

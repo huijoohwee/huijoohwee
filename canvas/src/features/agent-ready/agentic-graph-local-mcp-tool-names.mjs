@@ -68,6 +68,7 @@ export const AGENTIC_OS_LOCAL_MCP_TOOL_NAMES = Object.freeze({
   toolSearch: "agentic-graph.tool.search",
   toolDescribe: "agentic-graph.tool.describe",
   toolCall: "agentic-graph.tool.call",
+  openApiImportDraft: "agentic-graph.openapi.import_draft",
   showrunnerStartRun: "agentic-graph.showrunner.start_run",
   showrunnerRunStatus: "agentic-graph.showrunner.run_status",
   showrunnerPostChoice: "agentic-graph.showrunner.post_choice",
@@ -93,6 +94,7 @@ export const AGENTIC_OS_LOCAL_MCP_TOOL_NAMES = Object.freeze({
   applicationPlan: "agentic-graph.application.plan",
   applicationExecute: "agentic-graph.application.execute",
   voiceStudio: "agentic-graph.voice.studio",
+  authorDiagram: `agentic-graph.${AGENTIC_OS_AGENT_READY_TOOL_IDS.authorDiagram}`,
 });
 
 export const buildAgenticGraphLocalMcpToolNameList = () => Object.values(AGENTIC_OS_LOCAL_MCP_TOOL_NAMES);

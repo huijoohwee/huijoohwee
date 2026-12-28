@@ -1,3 +1,56 @@
+# BEGIN agentic-graph generated exact routes
+/81rv10 /81rv10/ 308
+/pitch/agentic-drone-as-a-service /pitch/agentic-drone-as-a-service/ 308
+/GameXR /gamexr/ 301
+/agenticgraph /agentic-graph 301
+/agenticgraph/ /agentic-graph/ 301
+/content/agenticgraph /agentic-graph 301
+/knowgrph /agentic-graph 301
+/knowgrph/ /agentic-graph/ 301
+/content/knowgrph /agentic-graph 301
+/agentic-graph /content/agentic-graph/index.html 200
+/content/agentic-graph /agentic-graph 301
+/content/agentic-graph/ /agentic-graph/ 301
+/agentic-sheets /agentic-sheets/ 308
+/agentic-sheets/ /content/agentic-sheets/ 200
+/agentic-sheets/index.html /content/agentic-sheets/ 200
+/content/agentic-sheets /agentic-sheets/ 308
+/content/agentic-sheets/ /agentic-sheets/ 308
+/agentic-base /agentic-base/ 301
+/agentic-base/ /content/agentic-base/index.html 200
+/content/agentic-base /agentic-base/ 301
+/content/agentic-base/ /agentic-base/ 301
+/agentic-gateway /agentic-gateway/ 301
+/agentic-gateway/ /content/agentic-gateway/index.html 200
+/content/agentic-gateway /agentic-gateway/ 301
+/content/agentic-gateway/ /agentic-gateway/ 301
+/agentic-graph/mcp /agentic-graph/mcp 200
+/agentic-graph/health /agentic-graph/health 200
+/agentic-graph/robots.txt /agentic-graph/robots.txt 200
+/agentic-graph/sitemap.xml /agentic-graph/sitemap.xml 200
+/agentic-graph/agentic-graph-chat-stream-sw.js /content/agentic-graph/agentic-graph-chat-stream-sw.js 200
+/agentic-graph/agentic-graph-live-canvas-hero.md /content/agentic-graph/agentic-graph-live-canvas-hero.md 200
+/agentic-graph/agentic-graph-service-worker-revision.js /content/agentic-graph/agentic-graph-service-worker-revision.js 200
+/agentic-graph/apple-touch-icon.png /content/agentic-graph/apple-touch-icon.png 200
+/agentic-graph/favicon.svg /content/agentic-graph/favicon.svg 200
+/agentic-graph/learning-offline-manifest-e0a1f2f44810b10c32b2cddafcb3155ca52e17bb.json /content/agentic-graph/learning-offline-manifest-e0a1f2f44810b10c32b2cddafcb3155ca52e17bb.json 200
+/agentic-graph/llms.txt /content/agentic-graph/llms.txt 200
+/agentic-graph/manifest.webmanifest /content/agentic-graph/manifest.webmanifest 200
+/agentic-graph/nezha-panorama.png /content/agentic-graph/nezha-panorama.png 200
+/agentic-graph/observability-workspace.json /content/agentic-graph/observability-workspace.json 200
+/agentic-graph/settings-flow.json /content/agentic-graph/settings-flow.json 200
+/agentic-graph/sw.js /content/agentic-graph/sw.js 200
+/agentic-graph/travel-commerce-demo-offline.html /content/agentic-graph/travel-commerce-demo-offline.html 200
+/agentic-graph/travel-commerce-demo-sw.js /content/agentic-graph/travel-commerce-demo-sw.js 200
+/agentic-graph/typography.css /content/agentic-graph/typography.css 200
+/agentic-graph/unicorn-investors-top-3-3d.json /content/agentic-graph/unicorn-investors-top-3-3d.json 200
+/agentic-graph/ /content/agentic-graph/index.html 200
+/MiaoXYZ /content/MiaoXYZ/index.html 200
+/MiaoXYZ/ /content/MiaoXYZ/index.html 200
+/content/MiaoXYZ /MiaoXYZ 301
+/content/MiaoXYZ/ /MiaoXYZ/ 301
+# END agentic-graph generated exact routes
+
 /singapoly /singabldr 301
 /singapoly/ /singabldr 301
 /gamexr /gamexr/ 301
@@ -42,39 +95,20 @@
 /singabldr/boards/* /content/singabldr/boards/:splat 200
 
 # BEGIN agentic-graph generated namespace routes
-/81rv10 /81rv10/ 308
-/pitch/agentic-drone-as-a-service /pitch/agentic-drone-as-a-service/ 308
-/GameXR /gamexr/ 301
 /GameXR/* /gamexr/:splat 301
-/agenticgraph /agentic-graph 301
-/agenticgraph/ /agentic-graph/ 301
 /agenticgraph/* /agentic-graph/:splat 301
-/content/agenticgraph /agentic-graph 301
 /content/agenticgraph/* /agentic-graph/:splat 301
-/knowgrph /agentic-graph 301
-/knowgrph/ /agentic-graph/ 301
 /knowgrph/* /agentic-graph/:splat 301
-/content/knowgrph /agentic-graph 301
 /content/knowgrph/* /agentic-graph/:splat 301
-/agentic-graph /content/agentic-graph/index.html 200
 /agentic-graph/assets/* /content/agentic-graph/assets/:splat 200
 /agentic-graph/vendor/* /content/agentic-graph/vendor/:splat 200
 /agentic-graph/imports/* /content/agentic-graph/imports/:splat 200
-/content/agentic-graph /agentic-graph 301
-/content/agentic-graph/ /agentic-graph/ 301
-/agentic-sheets /agentic-sheets/ 308
-/agentic-sheets/ /content/agentic-sheets/ 200
-/agentic-sheets/index.html /content/agentic-sheets/ 200
-/content/agentic-sheets /agentic-sheets/ 308
-/content/agentic-sheets/ /agentic-sheets/ 308
 /agentic-sheets/* /content/agentic-sheets/:splat 200
 /content/agentic-sheets/* /agentic-sheets/:splat 308
-/agentic-base /agentic-base/ 301
-/agentic-base/ /content/agentic-base/index.html 200
 /agentic-base/* /content/agentic-base/:splat 200
-/content/agentic-base /agentic-base/ 301
-/content/agentic-base/ /agentic-base/ 301
 /content/agentic-base/* /agentic-base/:splat 301
+/agentic-gateway/* /content/agentic-gateway/:splat 200
+/content/agentic-gateway/* /agentic-gateway/:splat 301
 # END agentic-graph generated namespace routes
 # BEGIN agentic-graph generated top-level file routes
 /xr-v2/* /content/agentic-graph/xr-v2/:splat 200
@@ -82,35 +116,8 @@
 /agentic-graph/share/* /agentic-graph/share/:splat 200
 /agentic-graph/doc/* /agentic-graph/doc/:splat 200
 /agentic-graph/doc-default/* /agentic-graph/doc-default/:splat 200
-/agentic-graph/mcp /agentic-graph/mcp 200
-/agentic-graph/health /agentic-graph/health 200
-/agentic-graph/robots.txt /agentic-graph/robots.txt 200
-/agentic-graph/sitemap.xml /agentic-graph/sitemap.xml 200
 /agentic-graph/.well-known/* /agentic-graph/.well-known/:splat 200
-/agentic-graph/agentic-graph-chat-stream-sw.js /content/agentic-graph/agentic-graph-chat-stream-sw.js 200
-/agentic-graph/agentic-graph-live-canvas-hero.md /content/agentic-graph/agentic-graph-live-canvas-hero.md 200
-/agentic-graph/agentic-graph-service-worker-revision.js /content/agentic-graph/agentic-graph-service-worker-revision.js 200
-/agentic-graph/apple-touch-icon.png /content/agentic-graph/apple-touch-icon.png 200
-/agentic-graph/favicon.svg /content/agentic-graph/favicon.svg 200
-/agentic-graph/learning-offline-manifest-5c8f8f8b77845ac2162f0aadc1512285ae64d3cf.json /content/agentic-graph/learning-offline-manifest-5c8f8f8b77845ac2162f0aadc1512285ae64d3cf.json 200
-/agentic-graph/llms.txt /content/agentic-graph/llms.txt 200
-/agentic-graph/manifest.webmanifest /content/agentic-graph/manifest.webmanifest 200
-/agentic-graph/nezha-panorama.png /content/agentic-graph/nezha-panorama.png 200
-/agentic-graph/observability-workspace.json /content/agentic-graph/observability-workspace.json 200
-/agentic-graph/settings-flow.json /content/agentic-graph/settings-flow.json 200
-/agentic-graph/sw.js /content/agentic-graph/sw.js 200
-/agentic-graph/travel-commerce-demo-offline.html /content/agentic-graph/travel-commerce-demo-offline.html 200
-/agentic-graph/travel-commerce-demo-sw.js /content/agentic-graph/travel-commerce-demo-sw.js 200
-/agentic-graph/typography.css /content/agentic-graph/typography.css 200
-/agentic-graph/unicorn-investors-top-3-3d.json /content/agentic-graph/unicorn-investors-top-3-3d.json 200
-/agentic-graph/ /content/agentic-graph/index.html 200
 /agentic-graph/* /content/agentic-graph/index.html 200
-# BEGIN MiaoXYZ generated storefront routes
-/MiaoXYZ /content/MiaoXYZ/index.html 200
-/MiaoXYZ/ /content/MiaoXYZ/index.html 200
 /MiaoXYZ/* /content/MiaoXYZ/:splat 200
-/content/MiaoXYZ /MiaoXYZ 301
-/content/MiaoXYZ/ /MiaoXYZ/ 301
 /content/MiaoXYZ/* /MiaoXYZ/:splat 301
-# END MiaoXYZ generated storefront routes
 # END agentic-graph generated top-level file routes
