@@ -4,10 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { ensureOwnerProjectionDirectory, ownerProjectionsForMirror, replaceCommerceOwnerProjections, verifyCommerceMirror } from '../commerce-mirror-artifact.mjs';
+import { ensureOwnerProjectionDirectory, verifyCommerceMirror, withoutCommerceOwnerProjections } from '../commerce-mirror-artifact.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
-const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 const manifestName = 'commerce-content-mirror.json';
 
 test('owner projection parent is created only when absent and rejects aliases', t => {
@@ -57,34 +56,22 @@ test('Commerce mirror validator rejects drift, extras and non-regular files', t 
   assert.throws(() => verifyCommerceMirror(root), /Non-regular mirror entry/u);
 });
 
-test('mirror owner projections enroll only exact current owner blobs with their protected pin', t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'commerce-owner-projection-'));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  writeMirror(root);
-  const bytes = fs.readFileSync(path.join(root, 'index.html'));
-  const policy = { pins: { 'agentic-base': 'c'.repeat(40) }, assets: [
-    ['agentic-base', 'packages/views-react/src/browser/base-profile.css', gitBlob(bytes), 'd'.repeat(40)],
-  ] };
-  assert.deepEqual(ownerProjectionsForMirror(root, policy), {
-    'content/agentic-commerce-os/index.html': {
-      owner: 'agentic-base', source: 'packages/views-react/src/browser/base-profile.css', pin: 'c'.repeat(40),
-    },
-  });
-});
-
-test('refreshing Commerce retains peer owner projections and removes stale Commerce entries', () => {
+test('publishing Commerce keeps peer owner projections and enrolls no sealed Commerce file', () => {
   const peer = { owner: 'agentic-design-system', source: 'site/vendor/typography.css', pin: 'a'.repeat(40) };
-  const previous = {
+  assert.deepEqual(withoutCommerceOwnerProjections({
     'content/MiaoXYZ/typography.css': peer,
     'content/agentic-commerce-os/old.css': { ...peer, pin: 'b'.repeat(40) },
-  };
-  const commerce = { 'content/agentic-commerce-os/current.css': { ...peer, pin: 'c'.repeat(40) } };
+  }), { 'content/MiaoXYZ/typography.css': peer });
+  assert.throws(() => withoutCommerceOwnerProjections([]), /must be an object/u);
+});
 
-  assert.deepEqual(replaceCommerceOwnerProjections(previous, commerce), {
-    ...commerce,
-    'content/MiaoXYZ/typography.css': peer,
-  });
-  assert.throws(() => replaceCommerceOwnerProjections([], commerce), /must be an object/u);
+test('the committed Commerce mirror matches its seal and stays out of the pin updater', () => {
+  assert.ok(verifyCommerceMirror().files.length > 0);
+  const projections = JSON.parse(fs.readFileSync('.agentic-os/owner-projections.json', 'utf8'));
+  assert.deepEqual(Object.keys(projections).filter(name => name.startsWith('content/agentic-commerce-os/')), []);
+  const policy = JSON.parse(fs.readFileSync('.agentic-os-validation.json', 'utf8'));
+  assert.ok(policy.always.includes('commerce-mirror'));
+  assert.equal(policy.checks.find(check => check.id === 'commerce-mirror').reuse, 'never');
 });
 
 test('mirror publisher is isolated from Cloudflare deployment and names only the Commerce asset path', () => {
