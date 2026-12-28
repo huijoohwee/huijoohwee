@@ -33,6 +33,6 @@
     "yjs": "^13.6.30"
   },
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/03942bf3bd735772b413583af6cdf07cd37d2bb3"
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/f32545f0c2feb027c988cbbdca70e7c053eaf0df"
   }
 }
