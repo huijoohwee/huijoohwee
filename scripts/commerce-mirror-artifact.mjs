@@ -14,7 +14,6 @@ const REPOSITORY = 'github.com/huijoohwee/agentic-commerce-os';
 const OWNER_PROJECTIONS = '.agentic-os/owner-projections.json';
 const COMMERCE_CONTENT_PREFIX = 'content/agentic-commerce-os/';
 const hash = value => createHash('sha256').update(value).digest('hex');
-const gitBlobHash = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
 
 function regularFile(filename) {
@@ -86,46 +85,17 @@ export function verifyCommerceMirror(mirrorRoot = path.join(ROOT, 'content/agent
   return { ...body, manifestDigest, totalBytes };
 }
 
-export function ownerProjectionsForMirror(mirrorRoot, policy) {
-  const root = path.resolve(mirrorRoot);
-  const verified = verifyCommerceMirror(root);
-  if (!policy || !policy.pins || !Array.isArray(policy.assets)) throw Error('Pinned owner reuse policy is invalid');
-  const byBlob = new Map();
-  for (const row of policy.assets) {
-    if (!Array.isArray(row) || row.length < 3 || typeof row[0] !== 'string' || typeof row[1] !== 'string'
-      || !/^[0-9a-f]{40}$/.test(row[2])) throw Error('Pinned owner asset row is invalid');
-    const [owner, source, blob] = row, pin = policy.pins[owner];
-    if (typeof pin !== 'string' || !/^[0-9a-f]{40}$/.test(pin)) continue;
-    const candidates = byBlob.get(blob) ?? [];
-    candidates.push({ owner, source, pin });
-    byBlob.set(blob, candidates);
-  }
-  const projections = {};
-  for (const file of verified.files) {
-    const bytes = regularFile(path.join(root, file.path));
-    const candidate = byBlob.get(gitBlobHash(bytes))?.sort((a, b) =>
-      `${a.owner}/${a.source}`.localeCompare(`${b.owner}/${b.source}`))[0];
-    if (candidate) projections[`${COMMERCE_CONTENT_PREFIX}${file.path}`] = candidate;
-  }
-  return Object.fromEntries(Object.entries(projections).sort(([a], [b]) => a.localeCompare(b)));
-}
-
-export function replaceCommerceOwnerProjections(previous, commerceProjections) {
+// The mirror manifest already seals every Commerce file to one exact source revision. Enrolling those
+// files as owner projections as well lets the pin updater rewrite them, which breaks that seal.
+export function withoutCommerceOwnerProjections(previous) {
   if (!previous || typeof previous !== 'object' || Array.isArray(previous)) {
     throw Error('Owner projection manifest must be an object');
   }
-  const retained = Object.entries(previous).filter(([name]) => !name.startsWith(COMMERCE_CONTENT_PREFIX));
-  return Object.fromEntries([...retained, ...Object.entries(commerceProjections)]
-    .sort(([a], [b]) => a.localeCompare(b)));
+  return Object.fromEntries(Object.entries(previous).filter(([name]) => !name.startsWith(COMMERCE_CONTENT_PREFIX)));
 }
 
 function readOwnerProjectionBytes(filename) {
   return fs.lstatSync(filename, { throwIfNoEntry: false }) ? regularFile(filename) : null;
-}
-
-function readOwnerReusePolicy(sourceRoot) {
-  const filename = path.join(sourceRoot, 'node_modules/agentic-os/catalog/owner-reuse.json');
-  return JSON.parse(regularFile(filename).toString('utf8'));
 }
 
 const exactRemoteMain = (directory, revision) => execFileSync('git', ['-C', directory, 'ls-remote', 'origin', 'refs/heads/main'],
@@ -164,8 +134,6 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
       process.chdir(previous);
     }
     const generatedManifest = verifyCommerceMirror(generated);
-    const ownerPolicy = readOwnerReusePolicy(source);
-    const commerceProjections = ownerProjectionsForMirror(generated, ownerPolicy);
     const parent = path.dirname(target);
     if (fs.lstatSync(parent).isSymbolicLink()) throw Error('Publisher content parent may not be a symlink');
     const projectionPath = path.join(ROOT, OWNER_PROJECTIONS);
@@ -178,7 +146,7 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
         throw Error('Owner projection directory changed during publication');
     };
     const previousBytes = readOwnerProjectionBytes(projectionPath);
-    const projections = replaceCommerceOwnerProjections(previousBytes === null ? {} : JSON.parse(previousBytes), commerceProjections);
+    const projections = withoutCommerceOwnerProjections(previousBytes === null ? {} : JSON.parse(previousBytes));
     const projectionBytes = Buffer.from(JSON.stringify(projections, null, 2) + '\n');
     const stage = fs.mkdtempSync(path.join(parent, '.commerce-content-stage-'));
     const backup = path.join(parent, `.agentic-commerce-os-backup-${process.pid}`);
@@ -207,7 +175,7 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
         verifyCommerceMirror(target);
         const actualProjections = JSON.parse(regularFile(projectionPath).toString('utf8'));
         if (JSON.stringify(actualProjections) !== JSON.stringify(projections))
-          throw Error('Owner projection manifest differs from its exact source policy');
+          throw Error('Owner projection manifest changed during publication');
       } catch (error) {
         fs.rmSync(target, { recursive: true, force: true });
         if (fs.existsSync(backup)) fs.renameSync(backup, target);
@@ -222,8 +190,7 @@ export async function publishCommerceMirror({ sourceRoot, sourceSha, outputRoot 
       fs.rmSync(stage, { recursive: true, force: true });
       fs.rmSync(projectionStage, { force: true });
     }
-    return { ...generatedManifest, ownerProjections: Object.keys(commerceProjections).length,
-      ownerProjectionDigest: hash(projectionBytes) };
+    return { ...generatedManifest, ownerProjectionDigest: hash(projectionBytes) };
   } catch (error) {
     if (projectionParentState?.created && !projectionPublished) {
       try {

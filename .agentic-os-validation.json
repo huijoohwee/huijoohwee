@@ -8,10 +8,12 @@
   ],
   "always": [
     "evaluators",
+    "commerce-mirror",
     "runtime-readiness"
   ],
   "fallback": [
     "evaluators",
+    "commerce-mirror",
     "projection-tests",
     "digest-tests",
     "lifecycle-contract",
@@ -24,6 +26,18 @@
         "npm",
         "run",
         "check:adlc"
+      ],
+      "inputs": [],
+      "requires": [],
+      "reuse": "never",
+      "timeoutMs": 240000
+    },
+    {
+      "id": "commerce-mirror",
+      "command": [
+        "node",
+        "--test",
+        "scripts/__tests__/commerce-mirror-artifact.test.mjs"
       ],
       "inputs": [],
       "requires": [],

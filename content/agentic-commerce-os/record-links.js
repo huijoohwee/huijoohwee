@@ -42,83 +42,41 @@ export function createRecordRelation({ sources, targets, links }) {
 export function createRecordLinkCodec({ fragment, views }) {
   if (/[#?\s]/u.test(identifier(fragment))) throw new TypeError('Invalid record link fragment.');
   const prefix = '#' + encodeURIComponent(fragment) + '?', names = new Map(), params = new Map();
-  for (const { view, record = view, group, requireGroup = false, filters = [] } of views) {
+  for (const { view, record = view, group, requireGroup = false } of views) {
     if (names.has(identifier(view))) throw new TypeError('Duplicate record view.');
-    if (typeof filters === 'string' || typeof filters?.[Symbol.iterator] !== 'function') {
-      throw new TypeError('Expected filter parameter names.');
-    }
     const fields = { record: identifier(record) };
     if (group !== undefined) fields.group = identifier(group);
     for (const [key, name] of Object.entries(fields)) {
       if (params.has(name)) throw new TypeError('Ambiguous record link parameter.');
       params.set(name, { view, key });
     }
-    const filterList = [];
-    for (const raw of filters) {
-      const name = identifier(raw);
-      if (params.has(name)) throw new TypeError('Ambiguous record link parameter.');
-      params.set(name, { view, key: 'filters', filter: name });
-      filterList.push(name);
-    }
     if (typeof requireGroup !== 'boolean' || (requireGroup && !fields.group)) throw new TypeError('A scoped bookmark needs a group parameter.');
-    names.set(view, { ...fields, requireGroup, filters: filterList, filterSet: new Set(filterList) });
+    names.set(view, { ...fields, requireGroup });
   }
-  function href({ view, record, group, filters } = {}) {
+  function href({ view, record, group }) {
     const namesForView = names.get(view);
-    if (!namesForView || (namesForView.requireGroup && group === undefined) || (group !== undefined && !namesForView.group)) {
+    if (!namesForView || (namesForView.requireGroup && group === undefined) || (group !== undefined && !namesForView.group) || (record === undefined && group === undefined)) {
       throw new TypeError('Invalid record link destination.');
-    }
-    if (filters !== undefined && (typeof filters !== 'object' || filters === null || Array.isArray(filters))) {
-      throw new TypeError('Invalid record link destination.');
-    }
-    if (filters) {
-      for (const key of Object.keys(filters)) {
-        if (!namesForView.filterSet.has(key)) throw new TypeError('Invalid record link destination.');
-      }
     }
     const search = new URLSearchParams();
     if (group !== undefined) search.set(namesForView.group, identifier(group));
-    if (filters) {
-      for (const name of namesForView.filters) {
-        const value = Object.hasOwn(filters, name) ? filters[name] : undefined;
-        if (value !== undefined) search.set(name, identifier(value));
-      }
-    }
     if (record !== undefined) search.set(namesForView.record, identifier(record));
-    if (!search.size) throw new TypeError('Invalid record link destination.');
     return prefix + search;
   }
   function parse(hash) {
     if (typeof hash !== 'string' || !hash.startsWith(prefix)) return null;
-    let destination, parsedFilters;
+    let destination;
     const query = hash.slice(prefix.length);
-    if (/[\uD800-\uDFFF]/u.test(query)) return null;
     // URLSearchParams replaces invalid UTF-8 with U+FFFD. A malformed bookmark must not open a different record.
     try { decodeURIComponent(query); } catch { return null; }
     for (const [name, value] of new URLSearchParams(query)) {
       const field = params.get(name);
-      if (!field || !value || (destination && destination.view !== field.view)) return null;
+      if (!field || !value || (destination && (destination.view !== field.view || Object.hasOwn(destination, field.key)))) return null;
       destination ??= { view: field.view };
-      if (field.filter !== undefined) {
-        if (parsedFilters && Object.hasOwn(parsedFilters, field.filter)) return null;
-        parsedFilters ??= {};
-        Object.defineProperty(parsedFilters, field.filter, { value, enumerable: true });
-      } else {
-        if (Object.hasOwn(destination, field.key)) return null;
-        destination[field.key] = value;
-      }
+      destination[field.key] = value;
     }
-    if (!destination || (names.get(destination.view).requireGroup && destination.group === undefined)) return null;
-    if (parsedFilters) {
-      const ordered = {};
-      for (const name of names.get(destination.view).filters) {
-        if (Object.hasOwn(parsedFilters, name)) {
-          Object.defineProperty(ordered, name, { value: parsedFilters[name], enumerable: true });
-        }
-      }
-      destination.filters = Object.freeze(ordered);
-    }
-    return destination;
+    if (destination && names.get(destination.view).requireGroup && destination.group === undefined) return null;
+    return destination ?? null;
   }
   return Object.freeze({ href, parse });
 }
