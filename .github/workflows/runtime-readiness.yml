@@ -28,7 +28,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Enforce shared owner reuse
-        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@03942bf3bd735772b413583af6cdf07cd37d2bb3
+        uses: huijoohwee/agentic-os/.github/actions/owner-reuse@c4d5e5381fdd7ec6668cee178a1d757de22e0b49
         with:
           baseline: 22e25d34499cb1a8a9cc3a59ad1a60236edd3859
       - run: npm ci
