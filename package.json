@@ -26,12 +26,6 @@
     "check:all": "node node_modules/agentic-os/bin/agentic-os-validation.mjs run --all --fresh",
     "predev:pages": "node node_modules/agentic-os/bin/installed-dependencies.mjs"
   },
-  "dependencies": {
-    "@tweenjs/tween.js": "^25.0.0",
-    "three": "^0.128.0",
-    "y-websocket": "^3.0.0",
-    "yjs": "^13.6.30"
-  },
   "devDependencies": {
     "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/444f3dd758f05b10812f9f718c14a56e7cfc5b3e"
   }
