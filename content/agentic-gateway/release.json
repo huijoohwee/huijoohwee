@@ -2,11 +2,11 @@
   "schema": "agentic-gateway/static-pages-release/v1",
   "source": {
     "repository": "huijoohwee/agentic-gateway",
-    "revision": "dc6a6a9d702138615fc558d15512f29e768628a7"
+    "revision": "14433b02c77db91997d56d61e3897222649b7e72"
   },
   "basePath": "/agentic-gateway/",
   "fileCount": 26,
-  "payloadBytes": 730196,
+  "payloadBytes": 758463,
   "files": [
     {
       "path": "connectors/web-app-capabilities.mjs",
@@ -35,8 +35,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 13069,
-      "sha256": "4370582bdeeb3b54518e458a093b86838a0661f9bc5cc4b507e0b89536995315"
+      "bytes": 34346,
+      "sha256": "47253b7ed14d4621ed8541859ec81cd1a800e08b5a1e29c5e5ee39badbadae24"
     },
     {
       "path": "LICENSE",
@@ -75,8 +75,8 @@
     },
     {
       "path": "reference-view.css",
-      "bytes": 1577,
-      "sha256": "57b7f56d6ee47b0f7b314019e5c26fdbed7db312a59efdfffd6224d9465100a8"
+      "bytes": 2214,
+      "sha256": "dbc8e997a77d7ad4c28ba5798eaed0145122eb798be30ae087bcddb4645f1d4e"
     },
     {
       "path": "reference-view.mjs",
@@ -85,18 +85,18 @@
     },
     {
       "path": "references/browse.json",
-      "bytes": 143377,
-      "sha256": "5cd3c7c929ed25fce2080b29af1af16d735b7e4213c8ec834a7dd6cc2ee24563"
+      "bytes": 146597,
+      "sha256": "daf1112fb26a71dcba9c298415f38090595dad4ce270ddc463ebbafecd512eab"
     },
     {
       "path": "references/index.json",
-      "bytes": 19814,
-      "sha256": "f11c5d00c1bd4a4ea1275364feff9e9033f5a0357bae295ea0466dcfd6c9c4b5"
+      "bytes": 22692,
+      "sha256": "3405499609342e5353c8ddcf81bc957e43556058c4be244c0558cef659b56f9f"
     },
     {
       "path": "references/pin.json",
       "bytes": 247,
-      "sha256": "f8553b75cd6f4a06fb4a7523bd3190a31ec00c2772b7f471866fc3616a67b356"
+      "sha256": "e3a81e8c617fd9b21d14b82074e689147de88877b1a6ba4d0baa4257cb4f0b6f"
     },
     {
       "path": "resolver.mjs",
@@ -105,8 +105,8 @@
     },
     {
       "path": "shared/annotation-targets.js",
-      "bytes": 8005,
-      "sha256": "60e75bf2e31cdc84f75b8b36d4b49409e3c0e13b7be619b0369cd44b6248d1fe"
+      "bytes": 8260,
+      "sha256": "1ec5e59be3a58c4349e3aa259164cf86d887807f663479d96b3479d13f42aed0"
     },
     {
       "path": "shared/base.css",
@@ -121,7 +121,7 @@
     {
       "path": "sw.js",
       "bytes": 2512,
-      "sha256": "6b18c08bbd0568e7577a6276ad780940e72c7b46bb3f5cc60b909214219ed604"
+      "sha256": "b9405549ad31b2cff80ecd7d3843f7671eb4c5d2d8eafc9cd3733cf9cd07a292"
     },
     {
       "path": "transfer/browser-files.mjs",

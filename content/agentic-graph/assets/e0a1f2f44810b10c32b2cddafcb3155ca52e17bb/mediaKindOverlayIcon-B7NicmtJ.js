@@ -1,1 +1,0 @@
-import{j as i,i as a,k as o,V as n}from"./ui-DMXqf-y7.js";function s(r){const e=String(r||"").trim().toLowerCase();return e==="audio"?i:e==="image"||e==="svg"?a:e==="iframe"||e==="webpage"||e==="tweet"?o:n}export{s as r};
