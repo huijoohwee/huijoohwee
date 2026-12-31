@@ -1,4 +1,39 @@
 {
+  "content/agentic-gateway/connectors/web-app-capabilities.mjs": {
+    "owner": "agentic-gateway",
+    "source": "connectors/web-app-capabilities.mjs",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204"
+  },
+  "content/agentic-gateway/connectors/web-app-manifest.mjs": {
+    "owner": "agentic-gateway",
+    "source": "connectors/web-app-manifest.mjs",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204"
+  },
+  "content/agentic-gateway/resolver.mjs": {
+    "owner": "agentic-gateway",
+    "source": "resolver.mjs",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204"
+  },
+  "content/agentic-gateway/shared/annotation-targets.js": {
+    "owner": "agentic-design-system",
+    "source": "site/annotation-targets.js",
+    "pin": "b7dc2bed326823a49615bd506e1b7c8a70186b1f"
+  },
+  "content/agentic-gateway/transfer/browser-files.mjs": {
+    "owner": "agentic-gateway",
+    "source": "transfer/browser-files.mjs",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204"
+  },
+  "content/agentic-gateway/transfer/record-export.mjs": {
+    "owner": "agentic-gateway",
+    "source": "transfer/record-export.mjs",
+    "pin": "55ee3b16b4190aaceb5ca77f55e8ca97d84ce204"
+  },
+  "content/agentic-gateway/vendor/agentic-base/record-links.mjs": {
+    "owner": "agentic-base",
+    "source": "src/record-links.mjs",
+    "pin": "2f123800661a9cf13c5c70339af0602a2eda0df8"
+  },
   "content/agentic-graph/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",

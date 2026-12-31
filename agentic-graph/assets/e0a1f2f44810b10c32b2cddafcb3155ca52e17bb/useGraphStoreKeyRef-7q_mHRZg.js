@@ -1,1 +1,0 @@
-import{r as s}from"./react-CYoR6PGz.js";import{u}from"./settings-mcp-core-ChUGfzF-.js";function a(r){const t=s.useRef(u.getState()[r]);return s.useEffect(()=>u.subscribe(e=>e[r],e=>{t.current=e}),[r]),t}export{a as u};

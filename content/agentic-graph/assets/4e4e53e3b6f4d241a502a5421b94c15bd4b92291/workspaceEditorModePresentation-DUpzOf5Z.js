@@ -1,0 +1,1 @@
+import{az as a}from"./settings-mcp-core-C9Gp_p2g.js";const t={table:a.tableViewLabel,multiDimTable:a.titleDefault,kanban:a.kanbanViewLabel,calendar:"Calendar View"};a.geospatialViewLabel;function i(e){return t[e]}export{i as g};
