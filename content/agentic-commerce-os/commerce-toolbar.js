@@ -135,6 +135,7 @@ function attachWorkspacePanel(button) {
   button.addEventListener('click', () => { returnFocus = button })
   const native = mountFloatingPanel(button, popover, {
     label: 'Commerce workspace panels', tablistLabel: 'Workspace panels',
+    selectionTarget: 'commerce-workspace-panel',
     returnFocus: () => { if (returnFocus.isConnected) returnFocus.focus({ preventScroll: true }) },
     onChange: ({ open, key: view }) => {
       const dialog = popover.querySelector('[role="dialog"]'), selected = popover.querySelector('[role="tab"][aria-selected="true"]')
@@ -180,7 +181,7 @@ export function mountCommerceChrome(header, options = {}) {
   const banner = createElement('div', undefined, 'commerce-banner')
   banner.setAttribute('role', 'note')
   banner.append(createElement('strong', 'Workspace Program Pack'), createElement('span', 'Free conversion · No account · No payment'))
-  header.classList.add('commerce-chrome'); header.append(banner, dock)
+  header.classList.add('commerce-chrome', 'agentic-sticky-block-start'); header.append(banner, dock)
   const { popover, controller } = attachWorkspacePanel(launcher)
   if (getWorkspacePanel()) throw new Error('Commerce FloatingPanel is already mounted.')
   Object.defineProperty(document, workspacePanelKey, { value: controller })
@@ -221,6 +222,8 @@ export function selectToolbarItem(link) {
 }
 
 const observations = new WeakMap()
+// The first request after reconnecting can leave before the network is back, so ask again before giving up.
+const RETRY_MS = [500, 2000, 5000]
 export function observePackService(toolbar, changed) {
   const existing = observations.get(toolbar)
   if (existing) {
@@ -231,26 +234,30 @@ export function observePackService(toolbar, changed) {
   observations.set(toolbar, observation)
   const status = toolbar.querySelector('[data-pack-status]')
   const url = new URL('service.json', toolbar.dataset.packService)
-  let latest = 0, previous
-  async function refresh() {
+  let latest = 0, previous, retry
+  async function refresh(attempt = 0) {
     const request = ++latest
-    let ready = false
+    clearTimeout(retry)
+    let ready = false, answered = false
     try {
       const response = await fetch(url, { credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5000) })
+      answered = true
       if (response.ok) {
         const service = await response.json()
         ready = service.schema === 'commerce.workspace-pack-service/v1' && service.owner === 'agentic-commerce-os'
           && service.id === PACK_TOOL && service.price?.mode === 'free' && service.price.amount === '0'
       }
     } catch { /* An unreachable or malformed descriptor cannot establish readiness. */ }
-    if (request !== latest || previous === ready) return
+    if (request !== latest) return
+    if (!answered && navigator.onLine && attempt < RETRY_MS.length) retry = setTimeout(refresh, RETRY_MS[attempt], attempt + 1)
+    if (previous === ready) return
     previous = ready
     status.textContent = ready ? 'Service ready' : 'Service unavailable'
     observation.available = ready
     for (const listener of observation.listeners) listener(ready)
   }
-  addEventListener('online', refresh)
-  addEventListener('offline', refresh)
+  addEventListener('online', () => void refresh())
+  addEventListener('offline', () => void refresh())
   addEventListener('pageshow', event => { if (event.persisted) void refresh() })
   observation.ready = refresh()
   return observation.ready
