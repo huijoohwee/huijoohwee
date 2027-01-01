@@ -2,32 +2,32 @@
   "content/agentic-gateway/connectors/web-app-capabilities.mjs": {
     "owner": "agentic-gateway",
     "source": "connectors/web-app-capabilities.mjs",
-    "pin": "a1bda3773a74ad1042cbfeb55e5d3ef42a32bad5"
+    "pin": "93c71900bfbf7e4d9ff3d37cd890ea163085c774"
   },
   "content/agentic-gateway/connectors/web-app-manifest.mjs": {
     "owner": "agentic-gateway",
     "source": "connectors/web-app-manifest.mjs",
-    "pin": "a1bda3773a74ad1042cbfeb55e5d3ef42a32bad5"
+    "pin": "93c71900bfbf7e4d9ff3d37cd890ea163085c774"
   },
   "content/agentic-gateway/resolver.mjs": {
     "owner": "agentic-gateway",
     "source": "resolver.mjs",
-    "pin": "a1bda3773a74ad1042cbfeb55e5d3ef42a32bad5"
+    "pin": "93c71900bfbf7e4d9ff3d37cd890ea163085c774"
   },
   "content/agentic-gateway/shared/annotation-targets.js": {
     "owner": "agentic-design-system",
     "source": "site/annotation-targets.js",
-    "pin": "215f188dd9ddebad433fa2dc91914f7ef84d044e"
+    "pin": "37e968929da4908e83df21aa83264be8cf5368b1"
   },
   "content/agentic-gateway/transfer/browser-files.mjs": {
     "owner": "agentic-gateway",
     "source": "transfer/browser-files.mjs",
-    "pin": "a1bda3773a74ad1042cbfeb55e5d3ef42a32bad5"
+    "pin": "93c71900bfbf7e4d9ff3d37cd890ea163085c774"
   },
   "content/agentic-gateway/transfer/record-export.mjs": {
     "owner": "agentic-gateway",
     "source": "transfer/record-export.mjs",
-    "pin": "a1bda3773a74ad1042cbfeb55e5d3ef42a32bad5"
+    "pin": "93c71900bfbf7e4d9ff3d37cd890ea163085c774"
   },
   "content/agentic-gateway/vendor/agentic-base/record-links.mjs": {
     "owner": "agentic-base",
@@ -37,11 +37,11 @@
   "content/agentic-graph/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "215f188dd9ddebad433fa2dc91914f7ef84d044e"
+    "pin": "37e968929da4908e83df21aa83264be8cf5368b1"
   },
   "content/MiaoXYZ/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "215f188dd9ddebad433fa2dc91914f7ef84d044e"
+    "pin": "37e968929da4908e83df21aa83264be8cf5368b1"
   }
 }
