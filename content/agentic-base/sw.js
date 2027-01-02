@@ -1,10 +1,15 @@
-const CACHE = 'agentic-base-route-ce6d913453bf3f3d8d8db32e611ae38e5bc183b2';
+const CACHE = 'agentic-base-route-671af6b40acb9c05945d74e349fef4d0a4aced44';
 const ASSETS = [
   "./",
   "./index.html",
-  "./app.mjs?v=5",
-  "./styles.css?v=5",
-  "./manifest.webmanifest",
+  "./manifest.webmanifest?v=32",
+  "./styles.css?v=35",
+  "./panel-section.css",
+  "./browser-data-view.css?v=36",
+  "./toolbar.css",
+  "./app.mjs?v=36",
+  "./browser-data-view.js?v=36",
+  "./dropdown-menus.js?v=31",
   "./src/adapters/indexeddb.mjs",
   "./src/adapters/memory.mjs",
   "./src/engine.mjs",
@@ -12,7 +17,16 @@ const ASSETS = [
   "./src/index.mjs",
   "./src/projectors.mjs",
   "./src/query.mjs",
-  "./src/schema.mjs"
+  "./src/record-changes.mjs",
+  "./src/record-field-controls.mjs",
+  "./src/record-fields.mjs",
+  "./src/record-history.mjs",
+  "./src/record-links.mjs",
+  "./src/record-workspace.mjs",
+  "./src/relational-table.mjs",
+  "./src/saved-views.mjs",
+  "./src/schema.mjs",
+  "./src/value-rules.mjs"
 ];
 
 self.addEventListener('install', event => {
@@ -27,5 +41,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(cached => cached ?? fetch(request)));
+  event.respondWith(caches.open(CACHE).then(async cache => {
+    const url = new URL(request.url);
+    const cached = await cache.match(request) ?? (request.mode === 'navigate'
+      ? await cache.match(url.pathname, { ignoreSearch: true }) : null);
+    return cached ?? fetch(request);
+  }));
 });

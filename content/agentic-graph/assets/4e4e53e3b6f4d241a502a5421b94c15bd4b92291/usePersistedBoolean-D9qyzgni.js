@@ -1,1 +1,0 @@
-import{r as e}from"./react-CYoR6PGz.js";import{as as s,aq as n,at as u}from"./settings-mcp-core-C9Gp_p2g.js";function m(t,a){const[r,c]=e.useState(()=>{try{const o=s();return n(o,t,a)}catch{return a}});return e.useEffect(()=>{try{const o=s();u(o,t,r)}catch{}},[t,r]),[r,c]}export{m as u};

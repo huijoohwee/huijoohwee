@@ -1,10 +1,12 @@
 import { assert } from './errors.mjs';
-import { compareValue } from './query.mjs';
+import { compareValues } from './value-rules.mjs';
 import { plainObject, validateFieldValue, validateId, validateName, validDateOnly } from './schema.mjs';
 
 const fieldFor = (fields, fieldId) => fields.find(field => field.id === fieldId);
 const stableValueKey = value => value === null || value === undefined ? 'null:' : `${typeof value}:${String(value)}`;
 const recordOrder = (left, right) => left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+// A caller that already sorted its records says so. Everyone else gets stable record-ID order.
+const arrange = (records, ordered) => ordered ? records : [...records].sort(recordOrder);
 const publicRecord = record => ({ id: record.id, revision: record.revision, values: record.values });
 
 function validateColumns(columns, fields) {
@@ -22,14 +24,14 @@ function validateMonth(month) {
   return month;
 }
 
-export function projectTable({ table, records, view }) {
+export function projectTable({ table, records, view, ordered = false }) {
   plainObject(view, 'view');
   assert(view.kind === 'table', 'INVALID_VIEW', 'Expected a table view');
   const columns = validateColumns(view.columns ?? table.fields.map(field => field.id), table.fields);
   const fields = columns.map(id => table.fields.find(field => field.id === id));
   return {
     kind: 'table', tableId: table.id, fields,
-    rows: [...records].sort(recordOrder).map(record => ({ ...publicRecord(record), cells: columns.map(id => record.values[id] ?? null) })),
+    rows: arrange(records, ordered).map(record => ({ ...publicRecord(record), cells: columns.map(id => record.values[id] ?? null) })),
   };
 }
 
@@ -59,7 +61,7 @@ export function projectMatrix({ table, records, view }) {
     cell.count += 1;
   }
   const axes = map => [...map.entries()].map(([key, value]) => ({ key, value }))
-    .sort((left, right) => compareValue(left.value, right.value));
+    .sort((left, right) => compareValues(left.value, right.value));
   const rows = axes(rowValues);
   const columns = axes(columnValues);
   const projectedCells = [...cells.values()].map(cell => ({ ...cell, recordIds: cell.recordIds.sort() }))
@@ -68,7 +70,8 @@ export function projectMatrix({ table, records, view }) {
   return { kind: 'matrix', tableId: table.id, rowField, columnField, rows, columns, cells: projectedCells };
 }
 
-export function projectKanban({ table, records, view }) {
+/** `matched` is every record the query found. Lane counts use it when `records` is one page of them. */
+export function projectKanban({ table, records, view, ordered = false, matched = records }) {
   plainObject(view, 'view');
   assert(view.kind === 'kanban', 'INVALID_VIEW', 'Expected a Kanban view');
   const groupFieldId = validateId(view.groupFieldId, 'group field ID');
@@ -83,31 +86,54 @@ export function projectKanban({ table, records, view }) {
   });
   assert(new Set(lanes.map(lane => lane.key)).size === lanes.length, 'INVALID_VIEW', 'Kanban lanes must be unique');
   const values = new Map(lanes.map(lane => [lane.key, lane.value]));
-  for (const record of records) {
+  const counts = new Map();
+  for (const record of matched) {
     const value = record.values[groupFieldId] ?? null;
     const key = stableValueKey(value);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
     if (!values.has(key) && value !== null) values.set(key, value);
   }
   const configuredKeys = new Set(lanes.map(lane => lane.key));
   const extraLanes = [...values.entries()].filter(([key, value]) => !configuredKeys.has(key) && value !== null)
     .map(([key, value]) => ({ key, value, label: String(value), configured: false }))
-    .sort((left, right) => compareValue(left.value, right.value));
+    .sort((left, right) => compareValues(left.value, right.value));
   const allLanes = [...lanes, ...extraLanes, { key: 'null:', value: null, label: 'Unassigned', configured: true }];
   return {
     kind: 'kanban', tableId: table.id, groupField,
-    lanes: allLanes.map(lane => ({ ...lane,
-      cards: records.filter(record => stableValueKey(record.values[groupFieldId] ?? null) === lane.key)
-        .sort(recordOrder).map(publicRecord),
+    lanes: allLanes.map(lane => ({ ...lane, count: counts.get(lane.key) ?? 0,
+      cards: arrange(records.filter(record => stableValueKey(record.values[groupFieldId] ?? null) === lane.key), ordered)
+        .map(publicRecord),
     })),
   };
 }
 
-export function projectCalendar({ table, records, view }) {
+function readDateFields(table, view, name) {
+  const dateFieldId = validateId(view.dateFieldId, `${name} date field ID`), dateField = fieldFor(table.fields, dateFieldId);
+  assert(dateField?.type === 'date', 'INVALID_VIEW', `A ${name} must use a date field`);
+  const endFieldId = view.endFieldId === undefined ? null : validateId(view.endFieldId, `${name} end field ID`);
+  const endField = endFieldId === null ? null : fieldFor(table.fields, endFieldId);
+  assert(endFieldId === null || (endFieldId !== dateFieldId && endField?.type === 'date'),
+    'INVALID_VIEW', `A ${name} end must use a different date field`);
+  return { dateField, endField };
+}
+
+/** Sort records by what their dates say, and hand each usable span to `place`. */
+function readSpans(records, { dateField, endField }, place) {
+  const unscheduled = [], invalid = [];
+  for (const record of records) {
+    const start = record.values[dateField.id], end = (endField && record.values[endField.id]) || start;
+    if (start === null || start === undefined || start === '') unscheduled.push(publicRecord(record));
+    else if (!validDateOnly(start)) invalid.push({ ...publicRecord(record), value: start });
+    else if (!validDateOnly(end) || end < start) invalid.push({ ...publicRecord(record), value: end });
+    else place(record, start, end);
+  }
+  return { unscheduled, invalid };
+}
+
+export function projectCalendar({ table, records, view, ordered = false }) {
   plainObject(view, 'view');
   assert(view.kind === 'calendar', 'INVALID_VIEW', 'Expected a calendar view');
-  const dateFieldId = validateId(view.dateFieldId, 'calendar date field ID');
-  const dateField = fieldFor(table.fields, dateFieldId);
-  assert(dateField?.type === 'date', 'INVALID_VIEW', 'Calendar must use a date field');
+  const dates = readDateFields(table, view, 'calendar');
   const month = validateMonth(view.month);
   const [year, monthNumber] = month.split('-').map(Number);
   const lastDay = new Date(0);
@@ -118,33 +144,50 @@ export function projectCalendar({ table, records, view }) {
     const day = index + 1;
     return { date: `${month}-${String(day).padStart(2, '0')}`, day, records: [] };
   });
-  const unscheduled = [];
-  const invalid = [];
   const outsideMonth = [];
-  for (const record of records) {
-    const value = record.values[dateFieldId];
-    if (value === null || value === undefined || value === '') {
-      unscheduled.push(publicRecord(record));
-    } else if (!validDateOnly(value)) {
-      invalid.push({ ...publicRecord(record), value });
-    } else if (value.startsWith(`${month}-`)) {
-      const day = Number(value.slice(-2));
-      days[day - 1].records.push(publicRecord(record));
-    } else {
-      outsideMonth.push(publicRecord(record));
-    }
-  }
-  days.forEach(day => day.records.sort(recordOrder));
-  return { kind: 'calendar', tableId: table.id, dateField, month, days,
-    unscheduled: unscheduled.sort(recordOrder), invalid: invalid.sort(recordOrder), outsideMonth: outsideMonth.sort(recordOrder) };
+  const { unscheduled, invalid } = readSpans(arrange(records, ordered), dates, (record, start, end) => {
+    if (end < days[0].date || start > days[dayCount - 1].date) outsideMonth.push(publicRecord(record));
+    else for (const day of days) if (day.date >= start && day.date <= end) day.records.push(publicRecord(record));
+  });
+  return { kind: 'calendar', tableId: table.id, dateField: dates.dateField, ...(dates.endField ? { endField: dates.endField } : {}), month, days,
+    unscheduled, invalid, outsideMonth };
 }
 
-export function projectView({ table, records, view }) {
+/** Records as spans between two dates, in lanes when a field groups them. A lane keeps the query's order. */
+export function projectTimeline({ table, records, view, ordered = false }) {
+  plainObject(view, 'view');
+  assert(view.kind === 'timeline', 'INVALID_VIEW', 'Expected a timeline view');
+  const dates = readDateFields(table, view, 'timeline'), { from, to } = view;
+  assert(validDateOnly(from) && validDateOnly(to) && from <= to, 'INVALID_VIEW', 'A timeline needs from and to dates in YYYY-MM-DD, in order');
+  const groupField = view.groupFieldId === undefined ? null : fieldFor(table.fields, validateId(view.groupFieldId, 'timeline group field ID'));
+  assert(groupField !== undefined, 'INVALID_VIEW', 'Timeline grouping must reference a table field');
+  const lanes = new Map(), outsideRange = [];
+  const laneFor = value => {
+    const key = stableValueKey(value);
+    if (!lanes.has(key)) lanes.set(key, { key, value, items: [] });
+    return lanes.get(key);
+  };
+  for (const option of groupField?.options ?? []) laneFor(option);
+  const { unscheduled, invalid } = readSpans(arrange(records, ordered), dates, (record, start, end) => {
+    if (end < from || start > to) { outsideRange.push({ ...publicRecord(record), start, end }); return; }
+    laneFor(groupField ? record.values[groupField.id] ?? null : null)
+      .items.push({ ...publicRecord(record), start, end, startsBefore: start < from, endsAfter: end > to });
+  });
+  // Options keep their own order. Other values follow by value, and blanks come last.
+  const options = groupField?.options ?? [], rank = value => options.includes(value) ? options.indexOf(value) : options.length;
+  return { kind: 'timeline', tableId: table.id, dateField: dates.dateField, ...(dates.endField ? { endField: dates.endField } : {}),
+    ...(groupField ? { groupField } : {}), from, to,
+    lanes: [...lanes.values()].sort((left, right) => rank(left.value) - rank(right.value) || compareValues(left.value, right.value)),
+    unscheduled, invalid, outsideRange };
+}
+
+export function projectView({ table, records, view, ordered, matched }) {
   switch (view?.kind) {
-    case 'table': return projectTable({ table, records, view });
+    case 'table': return projectTable({ table, records, view, ordered });
     case 'matrix': return projectMatrix({ table, records, view });
-    case 'kanban': return projectKanban({ table, records, view });
-    case 'calendar': return projectCalendar({ table, records, view });
+    case 'kanban': return projectKanban({ table, records, view, ordered, matched });
+    case 'calendar': return projectCalendar({ table, records, view, ordered });
+    case 'timeline': return projectTimeline({ table, records, view, ordered });
     default: assert(false, 'INVALID_VIEW', `Unsupported view kind: ${String(view?.kind)}`);
   }
 }
