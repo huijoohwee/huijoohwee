@@ -1,4 +1,5 @@
 import { assert, fail, jsonBytes } from './errors.mjs';
+import { FILTER_OPERATORS } from './value-rules.mjs';
 
 export const CONTRACT_VERSION = 1;
 export const DEFAULT_LIMITS = Object.freeze({
@@ -10,12 +11,15 @@ export const DEFAULT_LIMITS = Object.freeze({
   maxFilterDepth: 6,
   maxSortKeys: 8,
   maxPageSize: 250,
+  maxBatchChanges: 250,
+  maxViewsPerTable: 64,
   maxOperationBytes: 500 * 1024,
 });
 
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$/u;
-const FIELD_TYPES = new Set(['text', 'number', 'boolean', 'date', 'select']);
-const FILTER_OPERATORS = new Set(['eq', 'ne', 'contains', 'gt', 'gte', 'lt', 'lte', 'isEmpty']);
+const FIELD_TYPES = new Set(['text', 'number', 'boolean', 'date', 'select', 'recordLink']);
+// Saved views already hold `ne`, so that spelling stays in storage and `neq` is read as the same test.
+const STORED_OPERATORS = new Set(FILTER_OPERATORS.map(name => name === 'neq' ? 'ne' : name));
 const hasOwn = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
 
 export function plainObject(value, label = 'value') {
@@ -23,6 +27,11 @@ export function plainObject(value, label = 'value') {
     && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null),
   'INVALID_REQUEST', `${label} must be a plain object`);
   return value;
+}
+
+export function allowedKeys(payload, allowed, required = []) {
+  assert(Object.keys(payload).every(key => allowed.includes(key)), 'INVALID_REQUEST', 'Payload contains an unsupported property');
+  for (const key of required) assert(hasOwn(payload, key), 'INVALID_REQUEST', `Missing payload property: ${key}`);
 }
 
 export function validateId(value, label = 'id') {
@@ -52,6 +61,20 @@ export function validateField(field, limits = DEFAULT_LIMITS) {
   assert(FIELD_TYPES.has(field.type), 'INVALID_SCHEMA', `Unsupported field type: ${String(field.type)}`);
   assert(field.required === undefined || typeof field.required === 'boolean', 'INVALID_SCHEMA', 'required must be boolean');
   const result = { id, name, type: field.type, required: field.required === true };
+  if (field.type === 'recordLink') {
+    const link = plainObject(field.link, 'record link settings');
+    assert(Object.keys(link).every(key => ['targetTableId', 'displayFieldId', 'supportingFieldIds', 'multiple'].includes(key)),
+      'INVALID_SCHEMA', 'Unknown record link setting');
+    const targetTableId = validateId(link.targetTableId, 'target table');
+    const displayFieldId = validateId(link.displayFieldId, 'display field');
+    const supportingFieldIds = link.supportingFieldIds ?? [];
+    assert(Array.isArray(supportingFieldIds) && supportingFieldIds.length < limits.maxFieldsPerTable,
+      'INVALID_SCHEMA', 'Invalid picker fields');
+    const ids = supportingFieldIds.map(id => validateId(id, 'picker field'));
+    assert(new Set([displayFieldId, ...ids]).size === ids.length + 1, 'INVALID_SCHEMA', 'Picker fields must be distinct');
+    assert(typeof link.multiple === 'boolean', 'INVALID_SCHEMA', 'Record link multiplicity must be explicit');
+    result.link = { targetTableId, displayFieldId, supportingFieldIds: ids, multiple: link.multiple };
+  } else assert(field.link === undefined, 'INVALID_SCHEMA', 'Only record link fields can define link settings');
   if (field.type === 'select') {
     assert(Array.isArray(field.options) && field.options.length > 0 && field.options.length <= 64,
       'INVALID_SCHEMA', 'Select fields require 1–64 options');
@@ -91,6 +114,12 @@ export function validateFieldValue(field, value) {
     case 'date':
       assert(validDateOnly(value), 'INVALID_RECORD', `Field ${field.id} must be a valid ISO date-only value`);
       return value;
+    case 'recordLink': {
+      assert(Array.isArray(value) && (field.link.multiple || value.length <= 1), 'INVALID_RECORD', 'Invalid number of linked records');
+      const ids = value.map(id => validateId(id, 'linked record'));
+      assert(new Set(ids).size === ids.length && (ids.length || !field.required), 'INVALID_RECORD', 'Invalid linked record selection');
+      return ids.length ? ids : null;
+    }
     case 'select':
       assert(typeof value === 'string' && field.options.includes(value), 'INVALID_RECORD', `Field ${field.id} must match a select option`);
       return value;
@@ -123,19 +152,28 @@ function validateFilterNode(node, fields, limits, depth, state) {
       'INVALID_QUERY', `${key} filter must contain one or more child filters`);
     return { [key]: node[key].map(child => validateFilterNode(child, fields, limits, depth + 1, state)) };
   }
-  assert(Object.keys(node).every(key => ['fieldId', 'operator', 'value'].includes(key))
+  assert(Object.keys(node).every(key => ['fieldId', 'operator', 'value', 'matchCase'].includes(key))
     && Object.keys(node).length >= 2, 'INVALID_QUERY', 'Filter comparison has unsupported properties');
   const fieldId = validateId(node.fieldId, 'filter field ID');
   const field = fields.find(item => item.id === fieldId);
   assert(field, 'INVALID_QUERY', `Unknown filter field: ${fieldId}`);
-  assert(FILTER_OPERATORS.has(node.operator), 'INVALID_QUERY', `Unsupported filter operator: ${String(node.operator)}`);
-  if (node.operator === 'contains') assert(field.type === 'text', 'INVALID_QUERY', 'contains is only valid for text fields');
-  if (['gt', 'gte', 'lt', 'lte'].includes(node.operator)) {
+  const operator = node.operator === 'neq' ? 'ne' : node.operator;
+  assert(STORED_OPERATORS.has(operator), 'INVALID_QUERY', `Unsupported filter operator: ${String(node.operator)}`);
+  const searches = operator === 'contains' || operator === 'notContains';
+  if (searches) assert(['text', 'recordLink'].includes(field.type), 'INVALID_QUERY', `${operator} requires text or record links`);
+  if (['gt', 'gte', 'lt', 'lte'].includes(operator)) {
     assert(['number', 'date', 'text'].includes(field.type), 'INVALID_QUERY', 'Ordering requires a number, date, or text field');
   }
-  assert(node.operator === 'isEmpty' || hasOwn(node, 'value'), 'INVALID_QUERY', 'Filter comparison requires a value');
-  const result = { fieldId, operator: node.operator };
-  if (node.operator !== 'isEmpty') result.value = validateFieldValue({ ...field, required: false }, node.value);
+  assert(node.matchCase === undefined || (searches && field.type === 'text' && typeof node.matchCase === 'boolean'),
+    'INVALID_QUERY', 'matchCase applies to a text search');
+  const result = { fieldId, operator, ...(node.matchCase ? { matchCase: true } : {}) };
+  if (operator === 'isEmpty' || operator === 'notEmpty') return result;
+  assert(hasOwn(node, 'value'), 'INVALID_QUERY', 'Filter comparison requires a value');
+  const read = value => validateFieldValue({ ...field, required: false }, value);
+  if (operator === 'in') {
+    assert(Array.isArray(node.value) && node.value.length > 0 && node.value.length <= 64, 'INVALID_QUERY', 'in requires 1–64 values');
+    result.value = node.value.map(value => field.type === 'recordLink' && value !== null ? validateId(value, 'linked record') : read(value));
+  } else result.value = searches && field.type === 'recordLink' ? validateId(node.value, 'linked record') : read(node.value);
   return result;
 }
 

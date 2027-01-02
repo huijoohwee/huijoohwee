@@ -1,0 +1,1 @@
+function o(n){const t=n.calendar;return n.timeline??{startColumnId:(t==null?void 0:t.startColumnId)??null,endColumnId:(t==null?void 0:t.endColumnId)??null,groupColumnId:null,timeZone:(t==null?void 0:t.timeZone)??"UTC",from:`${(t==null?void 0:t.month)??new Date().toISOString().slice(0,7)}-01`,scale:"months"}}export{o as r};

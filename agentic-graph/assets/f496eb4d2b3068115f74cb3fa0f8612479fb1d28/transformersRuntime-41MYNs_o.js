@@ -1,0 +1,1 @@
+const i="/xr-v2/wasm/",r=s=>globalThis.location?new URL(s,globalThis.location.origin).href:s;function t(s,a=i){var m,n;const o=(n=(m=s==null?void 0:s.backends)==null?void 0:m.onnx)==null?void 0:n.wasm;o&&(o.wasmPaths={mjs:r(`${a}ort-wasm-simd-threaded.mjs`),wasm:r(`${a}ort-wasm-simd-threaded.wasm`)})}export{i as TRANSFORMERS_WASM_ROOT,t as setOwnTransformersEngine};

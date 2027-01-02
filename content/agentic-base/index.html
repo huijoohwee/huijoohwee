@@ -2,34 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#17324d">
-    <meta name="description" content="A local-first demo of one portable structured-data base and four deterministic view projections.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="stylesheet" href="./styles.css?v=5">
-    <meta name="agentic-base-source-revision" content="ce6d913453bf3f3d8d8db32e611ae38e5bc183b2">
+    <meta name="description" content="A local-first demo of one structured-data base and one shared interactive table view.">
+    <link rel="manifest" href="./manifest.webmanifest?v=32">
+    <link rel="stylesheet" href="./styles.css?v=35">
+    <link rel="stylesheet" href="./panel-section.css">
+    <link rel="stylesheet" href="./browser-data-view.css?v=36">
+    <link rel="stylesheet" href="./toolbar.css">
+    <meta name="agentic-base-source-revision" content="671af6b40acb9c05945d74e349fef4d0a4aced44">
     <title>agentic-base local demo</title>
   </head>
-  <body>
-    <main class="shell">
-      <header class="masthead">
+  <body data-agentic-typography data-agentic-heading-scale="interface" class="agentic-form-controls">
+    <main class="shell agentic-dashboard-layout" aria-label="Agentic Base local demo" data-selection-target="base-demo">
+      <header class="masthead agentic-dashboard-header">
         <div>
           <p class="eyebrow">LOCAL · OFFLINE · HEADLESS CORE</p>
-          <h1>agentic-base</h1>
-          <p class="lede">One dataset, four deterministic projections. This demo exposes raw data; consumer-owned UI renders it.</p>
+          <h1 data-dashboard-primitive="heading">agentic-base</h1>
+          <p class="lede">One local dataset. Edit the same records in a table, board or calendar, save the views you use, and undo a change.</p>
         </div>
         <p id="connection" class="connection" role="status">Checking local status…</p>
       </header>
 
-      <section id="setup" class="panel" aria-labelledby="setup-title">
+      <section id="setup" class="panel agentic-dashboard-card" aria-labelledby="setup-title">
         <h2 id="setup-title">Start a local sample</h2>
         <p>Create one local base and sample tasks. Nothing is uploaded.</p>
         <button id="create-sample" class="primary" type="button">Create local sample</button>
       </section>
 
-      <section id="workspace" hidden>
-        <section class="panel" aria-labelledby="add-title">
+      <section id="workspace" class="agentic-dashboard-sections" aria-label="Task workspace" hidden>
+        <section class="panel agentic-dashboard-card" aria-labelledby="add-title">
           <div class="section-heading">
             <div>
               <h2 id="add-title">Add a task</h2>
@@ -44,6 +46,7 @@
                 <option>Todo</option><option>Doing</option><option>Done</option>
               </select>
             </label>
+            <label>Start date <input name="start" type="date"></label>
             <label>Due date <input name="due" type="date"></label>
             <label>Points <input name="points" type="number" inputmode="decimal" step="any"></label>
             <label>Region <input name="region" maxlength="80" autocomplete="off"></label>
@@ -51,33 +54,50 @@
           </form>
         </section>
 
-        <section class="panel" aria-labelledby="views-title">
+        <section id="projections" class="panel agentic-dashboard-card" aria-labelledby="views-title">
           <div class="section-heading">
             <div>
-              <h2 id="views-title">Views</h2>
-              <p id="view-caption" class="muted">Inspect a projection over the same records.</p>
+              <h2 id="views-title" class="title-with-icon">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 9h12"/></svg>
+                <span>Views</span>
+              </h2>
             </div>
-            <label class="view-picker">Projection
-              <select id="view-kind">
-                <option value="table">Table</option>
-                <option value="matrix">Multi-dimensional Table</option>
-                <option value="kanban">Kanban</option>
-                <option value="calendar">Calendar</option>
-              </select>
-            </label>
-            <label id="month-picker" class="month-picker" hidden>Month <input id="month" type="month"></label>
+            <div class="projection-options" role="group" aria-label="Projection options">
+              <button type="button" class="secondary" id="open-links">Linked records</button>
+              <label class="view-picker">
+                <span class="view-picker-label agentic-fact-label">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+                  Projection
+                </span>
+                <select id="view-kind">
+                  <option value="table">Table</option>
+                  <option value="matrix">Grouped matrix</option>
+                  <option value="kanban">Kanban</option>
+                  <option value="calendar">Calendar</option>
+                </select>
+              </label>
+              <label id="month-picker" class="month-picker" hidden>
+                <span class="view-picker-label agentic-fact-label">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                  Month
+                </span>
+                <input id="month" type="month">
+              </label>
+            </div>
           </div>
           <p id="message" class="message" role="status" aria-live="polite"></p>
-          <div id="projection" class="projection" tabindex="0" aria-label="Raw projection JSON"></div>
+          <div id="view-toolbar"></div>
+          <section id="table-host" class="table-host" role="region" aria-label="Shared interactive table"></section>
         </section>
+        <section id="linked-workspace" class="panel agentic-dashboard-card" aria-label="Linked records" hidden></section>
       </section>
 
-      <footer>
+      <footer class="agentic-dashboard-detail">
         <span>Origin-scoped IndexedDB</span>
         <span id="offline-state">Offline app shell pending</span>
         <span>No account · No sync · No server store</span>
       </footer>
     </main>
-    <script type="module" src="./app.mjs?v=5"></script>
+    <script type="module" src="./app.mjs?v=36"></script>
   </body>
 </html>

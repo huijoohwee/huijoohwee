@@ -1,0 +1,7 @@
+import{l as g}from"./markdownLines-BwjMFYX2.js";import{s as L,f as m}from"./slideSource-DhmljKi8.js";import{a1 as c,a0 as f}from"./settings-mcp-core-CfBdy0PW.js";import{l as y}from"./markdownPreviewLex-DiIrlpht.js";const j=(e,t)=>{const a=c(e||""),r=(t==null?void 0:t.headMeta)!=null&&typeof t.headStartIndex=="number"?{meta:t.headMeta,startIndex:t.headStartIndex}:f(a),o=r.startIndex>0&&g(a.slice(1,r.startIndex-1)),l=L(e||"",{bodyStart:o?r.startIndex:0,...(t==null?void 0:t.headingSlides)===void 0?{}:{headingSlides:t.headingSlides}}),h=Object.entries(l.definitions),u=String((o?r.meta:{}).layout||"").trim().toLowerCase(),k=(n,i,s)=>n.layout?n:m(c(i))>=0?{...n,layout:"two-cols"}:s>0&&(u==="cover"||u==="intro")?{...n,layout:"default"}:n,S=l.slides.map(n=>({index:n.index,startLine:n.startLine,endLine:n.endLine,meta:k(n.settings?f(["---",...n.settings.split(`
+`),"---"]).meta:{},n.text,n.index),text:n.text,notes:n.notes||null,clickSteps:n.clickSteps,definitions:h.filter(([i])=>n.text.includes(`[${i}]`)).map(([i,s])=>`[${i}]: ${s}`).join(`
+`)}));return{headMeta:o?r.meta:{},slides:S}},x=new WeakMap,d=(e,t,a)=>y(e.definitions?`${t}
+
+${e.definitions}`:t,Math.max(0,a-1)).tokens,M=e=>{const t=x.get(e);if(t)return t;const a=e.text.trim()?d(e,e.text,e.startLine):[];return x.set(e,a),a},b=e=>{const t=c(e.text),a=m(t);return a<0?{left:M(e),right:[]}:{left:d(e,t.slice(0,a).join(`
+`),e.startLine),right:d(e,t.slice(a+1).join(`
+`),e.startLine+a+1)}};export{b as a,M as g,j as s};
