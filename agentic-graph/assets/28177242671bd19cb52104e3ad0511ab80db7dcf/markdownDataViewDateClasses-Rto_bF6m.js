@@ -1,0 +1,1 @@
+import{er as r,T as n,es as e}from"./settings-mcp-core-nQuV2XpD.js";const t=[e,"min-h-10 justify-center rounded border px-2 py-1 text-sm",n.panel.border,n.button.hoverBg,n.focus.primarySoftRing].join(" "),a=[r,"min-h-10 min-w-0 rounded border px-2 py-1",n.input.bg,n.input.border,n.input.text].join(" ");export{t as a,a as c};
