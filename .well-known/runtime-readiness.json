@@ -3,21 +3,21 @@
   "status": "verified-build",
   "source": {
     "repository": "huijoohwee/agentic-graph",
-    "revision": "4e4e53e3b6f4d241a502a5421b94c15bd4b92291",
-    "tree": "f81c60ebc2de5f470bd96e1a98afcce4f7ac4252"
+    "revision": "feb5ecfe400c292a5dfac10a1ec41303271adfe9",
+    "tree": "3807cf0146d1b64d24e261691cbfbc04f1a2ae2e"
   },
   "agenticCanvasOs": {
     "repository": "huijoohwee/agentic-os",
-    "revision": "b7c76dee4e94f4aa28516efd5615a5672e99113d"
+    "revision": "88d374e4a5cf31d4a1c2f8dfc162ac994752dd27"
   },
-  "catalogRevision": "b7c76dee4e94f4aa28516efd5615a5672e99113d",
+  "catalogRevision": "88d374e4a5cf31d4a1c2f8dfc162ac994752dd27",
   "artifact": {
     "algorithm": "sha256",
-    "digest": "979c22de3a71ebec2ab835784cab8f2b9185b2f1707610b38be1ed452c0e4193"
+    "digest": "fa0f698e950eb9ae09f460bdbd6f394342fda89a529065941e51e27d86575de3"
   },
   "immutableManifest": {
     "algorithm": "sha256",
-    "digest": "ef0ce8079a679e9bda9fe78acca74e4bf3f18728442fc8a11b62dc32e989c997"
+    "digest": "2b2e0cce176c14c1b441c1c4042fa25da88c2fb151af984bbb143a3815c5fe3f"
   },
   "mirror": {
     "repository": "huijoohwee/huijoohwee"

@@ -1,0 +1,1 @@
+import{aA as a}from"./settings-mcp-core-4WY9qzTc.js";const t={table:a.tableViewLabel,multiDimTable:a.titleDefault,kanban:a.kanbanViewLabel,calendar:"Calendar View"};a.geospatialViewLabel;function i(e){return t[e]}export{i as g};

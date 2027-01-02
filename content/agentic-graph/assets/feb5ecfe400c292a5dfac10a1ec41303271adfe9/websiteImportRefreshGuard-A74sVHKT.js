@@ -1,0 +1,1 @@
+import{q as i}from"./settings-mcp-core-4WY9qzTc.js";const r=new Map;function a(s){const e=i(s);r.set(e,(r.get(e)||0)+1);let t=!1;return()=>{if(t)return;t=!0;const o=(r.get(e)||1)-1;o>0?r.set(e,o):r.delete(e)}}function f(s){if(!s)return!1;const e=i(s);for(const t of r.keys())if(e===t||e.startsWith(`${t}/`)||t.startsWith(`${e}/`))return!0;return!1}export{a as b,f as i};

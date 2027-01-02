@@ -206,6 +206,8 @@
   Service-Worker-Allowed: /agentic-sheets/
 /content/agentic-sheets/LICENSE
   Content-Type: text/plain; charset=utf-8
+/content/agentic-sheets/LICENSE.base
+  Content-Type: text/plain; charset=utf-8
 /content/agentic-sheets/LICENSE.design-system
   Content-Type: text/plain; charset=utf-8
 /agentic-sheets/*
@@ -215,6 +217,8 @@
 /agentic-sheets/sw.js
   Service-Worker-Allowed: /agentic-sheets/
 /agentic-sheets/LICENSE
+  Content-Type: text/plain; charset=utf-8
+/agentic-sheets/LICENSE.base
   Content-Type: text/plain; charset=utf-8
 /agentic-sheets/LICENSE.design-system
   Content-Type: text/plain; charset=utf-8
