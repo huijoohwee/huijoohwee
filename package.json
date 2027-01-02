@@ -27,6 +27,6 @@
     "predev:pages": "node node_modules/agentic-os/bin/installed-dependencies.mjs"
   },
   "devDependencies": {
-    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/175c1e820705326c0f73c3cb0ad4c10695c45650"
+    "agentic-os": "https://codeload.github.com/huijoohwee/agentic-os/tar.gz/3094ed91bf82dd59cf326a9031605d35b97fab48"
   }
 }
