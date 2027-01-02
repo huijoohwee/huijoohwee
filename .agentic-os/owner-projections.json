@@ -132,7 +132,7 @@
   "content/agentic-graph/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/action.css": {
     "owner": "agentic-design-system",
