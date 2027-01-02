@@ -2,7 +2,7 @@
   "content/agentic-base/panel-section.css": {
     "owner": "agentic-design-system",
     "source": "site/panel-section.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-base/src/adapters/indexeddb.mjs": {
     "owner": "agentic-base",
@@ -92,37 +92,37 @@
   "content/agentic-base/toolbar.css": {
     "owner": "agentic-design-system",
     "source": "site/toolbar.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-gateway/connectors/web-app-capabilities.mjs": {
     "owner": "agentic-gateway",
     "source": "connectors/web-app-capabilities.mjs",
-    "pin": "5deb196355ce428460e42b8ef33b282a27179868"
+    "pin": "007cbe5cfd6c2675953c969cf16e8d1fdd755c6e"
   },
   "content/agentic-gateway/connectors/web-app-manifest.mjs": {
     "owner": "agentic-gateway",
     "source": "connectors/web-app-manifest.mjs",
-    "pin": "5deb196355ce428460e42b8ef33b282a27179868"
+    "pin": "007cbe5cfd6c2675953c969cf16e8d1fdd755c6e"
   },
   "content/agentic-gateway/resolver.mjs": {
     "owner": "agentic-gateway",
     "source": "resolver.mjs",
-    "pin": "5deb196355ce428460e42b8ef33b282a27179868"
+    "pin": "007cbe5cfd6c2675953c969cf16e8d1fdd755c6e"
   },
   "content/agentic-gateway/shared/annotation-targets.js": {
     "owner": "agentic-design-system",
     "source": "site/annotation-targets.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-gateway/transfer/browser-files.mjs": {
     "owner": "agentic-gateway",
     "source": "transfer/browser-files.mjs",
-    "pin": "5deb196355ce428460e42b8ef33b282a27179868"
+    "pin": "007cbe5cfd6c2675953c969cf16e8d1fdd755c6e"
   },
   "content/agentic-gateway/transfer/record-export.mjs": {
     "owner": "agentic-gateway",
     "source": "transfer/record-export.mjs",
-    "pin": "5deb196355ce428460e42b8ef33b282a27179868"
+    "pin": "007cbe5cfd6c2675953c969cf16e8d1fdd755c6e"
   },
   "content/agentic-gateway/vendor/agentic-base/record-links.mjs": {
     "owner": "agentic-base",
@@ -132,32 +132,32 @@
   "content/agentic-graph/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/action.css": {
     "owner": "agentic-design-system",
     "source": "site/action.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/action.js": {
     "owner": "agentic-design-system",
     "source": "site/action.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/collection-layout.css": {
     "owner": "agentic-design-system",
     "source": "site/collection-layout.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/collection-layout.js": {
     "owner": "agentic-design-system",
     "source": "site/collection-layout.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/color.js": {
     "owner": "agentic-design-system",
     "source": "site/color.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/command-dialogs.mjs": {
     "owner": "agentic-sheets",
@@ -167,17 +167,17 @@
   "content/agentic-sheets/command-menu.js": {
     "owner": "agentic-design-system",
     "source": "site/command-menu.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/command-ribbon.css": {
     "owner": "agentic-design-system",
     "source": "site/command-ribbon.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/command-ribbon.js": {
     "owner": "agentic-design-system",
     "source": "site/command-ribbon.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/commands.mjs": {
     "owner": "agentic-sheets",
@@ -207,17 +207,17 @@
   "content/agentic-sheets/dialog-shell.css": {
     "owner": "agentic-design-system",
     "source": "site/dialog-shell.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/dialog-shell.js": {
     "owner": "agentic-design-system",
     "source": "site/dialog-shell.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/dialog.js": {
     "owner": "agentic-design-system",
     "source": "site/dialog.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/document-panel.mjs": {
     "owner": "agentic-sheets",
@@ -227,12 +227,12 @@
   "content/agentic-sheets/document-review.css": {
     "owner": "agentic-design-system",
     "source": "site/document-review.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/document-review.js": {
     "owner": "agentic-design-system",
     "source": "site/document-review.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/document.mjs": {
     "owner": "agentic-sheets",
@@ -242,7 +242,7 @@
   "content/agentic-sheets/dropdown-menu.js": {
     "owner": "agentic-design-system",
     "source": "site/dropdown-menu.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/exchange-layout.mjs": {
     "owner": "agentic-sheets",
@@ -262,12 +262,12 @@
   "content/agentic-sheets/field.css": {
     "owner": "agentic-design-system",
     "source": "site/field.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/field.js": {
     "owner": "agentic-design-system",
     "source": "site/field.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/fill-series.mjs": {
     "owner": "agentic-sheets",
@@ -277,12 +277,12 @@
   "content/agentic-sheets/floating-panel.css": {
     "owner": "agentic-design-system",
     "source": "site/floating-panel.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/floating-panel.js": {
     "owner": "agentic-design-system",
     "source": "site/floating-panel.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/formula-catalog.mjs": {
     "owner": "agentic-sheets",
@@ -347,27 +347,27 @@
   "content/agentic-sheets/hover-text.js": {
     "owner": "agentic-design-system",
     "source": "site/hover-text.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/hover.css": {
     "owner": "agentic-design-system",
     "source": "site/hover.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/icons.json": {
     "owner": "agentic-design-system",
     "source": "site/icons.json",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/panel-section.css": {
     "owner": "agentic-design-system",
     "source": "site/panel-section.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/panel-section.js": {
     "owner": "agentic-design-system",
     "source": "site/panel-section.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/pivot.mjs": {
     "owner": "agentic-sheets",
@@ -377,7 +377,7 @@
   "content/agentic-sheets/popover-surface.css": {
     "owner": "agentic-design-system",
     "source": "site/popover-surface.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/presentation.mjs": {
     "owner": "agentic-sheets",
@@ -402,7 +402,7 @@
   "content/agentic-sheets/rich-text.css": {
     "owner": "agentic-design-system",
     "source": "site/rich-text.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/schema.mjs": {
     "owner": "agentic-sheets",
@@ -412,7 +412,7 @@
   "content/agentic-sheets/shared-ui-profile.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/shared-ui-profile.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/sheet-charts.mjs": {
     "owner": "agentic-sheets",
@@ -427,22 +427,22 @@
   "content/agentic-sheets/skills-commands.css": {
     "owner": "agentic-design-system",
     "source": "site/skills-commands.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/skills-commands.js": {
     "owner": "agentic-design-system",
     "source": "site/skills-commands.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/slide-deck.css": {
     "owner": "agentic-design-system",
     "source": "site/slide-deck.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/slide-deck.js": {
     "owner": "agentic-design-system",
     "source": "site/slide-deck.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/slide-panel.mjs": {
     "owner": "agentic-sheets",
@@ -477,12 +477,12 @@
   "content/agentic-sheets/toolbar-icons.js": {
     "owner": "agentic-design-system",
     "source": "site/toolbar-icons.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/toolbar.css": {
     "owner": "agentic-design-system",
     "source": "site/toolbar.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/workbench.mjs": {
     "owner": "agentic-sheets",
@@ -497,12 +497,12 @@
   "content/agentic-sheets/worksheet.css": {
     "owner": "agentic-design-system",
     "source": "site/worksheet.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/worksheet.js": {
     "owner": "agentic-design-system",
     "source": "site/worksheet.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/agentic-sheets/xml.mjs": {
     "owner": "agentic-sheets",
@@ -512,11 +512,11 @@
   "content/agentic-sheets/zoom-control.js": {
     "owner": "agentic-design-system",
     "source": "site/zoom-control.js",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   },
   "content/MiaoXYZ/typography.css": {
     "owner": "agentic-design-system",
     "source": "site/vendor/typography.css",
-    "pin": "96c3c5783a970105d2be15a99f533a478a7f3441"
+    "pin": "cf156ecda1a86a14279076c8fe8b4338978ef0f9"
   }
 }
