@@ -1,4 +1,4 @@
-const CACHE = 'agentic-base-route-671af6b40acb9c05945d74e349fef4d0a4aced44';
+const CACHE = 'agentic-base-route-b57df8863efb667d3ce28a5ce0ba1bc0e7b1eaf4';
 const ASSETS = [
   "./",
   "./index.html",
